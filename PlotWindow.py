@@ -64,6 +64,11 @@ class PlotWindow(QMainWindow, Ui_PlotWindow):
 
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
+        self.setWindowFlags(
+           (self.windowFlags() | Qt.WindowType.CustomizeWindowHint)
+            & ~Qt.WindowType.WindowCloseButtonHint
+        )
+
         self.expression       = expression
         self.done             = False
 

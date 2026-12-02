@@ -167,9 +167,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         # For 2D plots (see method 'plot_expression')
         self.curve = False
+        self.is_2d_visible = False
 
         # For 3D plots (see method 'plot_expression')
         self.surface = False
+        self.is_3d_visible = False
 
         self.expression_line.setFocus()
 
@@ -993,9 +995,13 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             value = True
 
         elif button_name == "btn_2d":
+            self.log.write("---> self.toggle_2d_window()")
+            self.toggle_2d_window()
             value = True
 
         elif button_name == "btn_3d":
+            self.log.write("---> self.toggle_3d_window()")
+            self.toggle_3d_window()
             value = True
 
         else:
@@ -1176,6 +1182,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.plot_3d.eval_curve.connect(self.evaluate_curve)
                 self.plot_3d.eval_surface.connect(self.evaluate_surface)
                 self.plot_3d.show()
+                self.is_3d_visible = True
             elif self.plot_3d is not None:
                 if not self.plot_3d.isVisible():
                     self.plot_3d.show()
@@ -1197,6 +1204,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.plot_2d.eval_curve.connect(self.evaluate_curve)
                 self.plot_2d.eval_surface.connect(self.evaluate_surface)
                 self.plot_2d.show()
+                self.is_2d_visible = True
             elif self.plot_2d is not None:
                 if not self.plot_2d.isVisible():
                     self.plot_2d.show()
@@ -1306,6 +1314,56 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.log.exit("shunting_yard")
         return output
+
+    #
+    # -----------------------------------------------
+    #
+
+    def toggle_2d_window(self):
+        self.log.entry("toggle_2d_window()")
+
+        self.is_2d_visible = not self.is_2d_visible
+
+        if not hasattr(self, 'plot_2d') or self.plot_2d is None:
+            self.status_lbl.setText("Error: 2D plot window not available!")
+            self.log.error("Error: 2D plot window not available!")
+            self.log.exit("toggle_2d_window")
+            return
+
+        if self.plot_2d is not None and self.is_2d_visible:
+            if not self.plot_2d.isVisible():
+                self.plot_2d.show()
+            else:
+                self.plot_2d.raise_()
+        else:
+            self.plot_2d.hide()
+
+        self.log.exit("toggle_2d_window")
+
+    #
+    # -----------------------------------------------
+    #
+
+    def toggle_3d_window(self):
+        self.log.entry("toggle_3d_window()")
+
+        self.is_3d_visible = not self.is_3d_visible
+
+        if not hasattr(self, 'plot_3d') or self.plot_3d is None:
+            self.status_lbl.setText("Error: 3D plot window not available!")
+            self.log.error("Error: 3D plot window not available!")
+            self.log.exit("toggle_3d_window")
+            return
+
+        if self.plot_3d is not None and self.is_3d_visible:
+            if not self.plot_3d.isVisible():
+                self.plot_3d.show()
+            else:
+                self.plot_3d.raise_()
+        else:
+            self.plot_3d.hide()
+
+        self.log.exit("toggle_3d_window")
 
     #
     # -----------------------------------------------
