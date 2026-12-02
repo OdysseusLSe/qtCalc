@@ -6,62 +6,74 @@
 from PySide6 import QtCore
 
 qt_resource_data = b"\
-\x00\x00\x05/\
+\x00\x00\x0f\x08\
 <\
 h1>qtCalc</h1>\x0a<\
 p>Calculator wri\
 tten with Python\
- 3 and PySide 6<\
-/p>\x0a<h2>Developm\
-ent recommendati\
-ons</h2>\x0a<p>The \
-app is written i\
-n Python3 (<stro\
-ng>version 3.15<\
-/strong> and new\
-er) and PySide6 \
-(6.2 and\x0anewer).\
-</p>\x0a<h3>Designe\
-r</h3>\x0a<p>All GU\
-Is were desgned \
-by Qt's Designer\
-. To provide a c\
-onsistent applic\
-ation\x0abuild I st\
-rongly recommend\
- to tanslate the\
- ui files to Pyt\
-hon:</p>\x0a<p><cod\
-e>pyside6-uic Ma\
-inWindow.ui -o M\
-ainWindow_ui.py<\
-/code></p>\x0a<p>an\
-d</p>\x0a<p><code>p\
-yside6-uic PlotW\
-indow.ui -o Plot\
-Window_ui.py</co\
-de></p>\x0a<h3>Reso\
-urces</h3>\x0a<p>To\
- iclude all nece\
-ssary resources \
-you need the Qt \
-resource system \
-(<code>.qrc</cod\
-e>)\x0aprovided by \
-PySide6 from Qt:\
- \x22pyside6-rcc\x22 (\
-included already\
- in the \x22pyside6\
-\x22\x0apackage):</p>\x0a\
-<p><code>pyside6\
--rcc resources.q\
-rc -o resources_\
-rc.py</code></p>\
-\x0a<p>This file co\
-ntains all \x22styl\
-es\x22 as text and \
-the images as bi\
-nary code.</p>\x0a<\
+ 3 and PySide 6 \
+(Qt GUI framewor\
+k for Python)</p\
+>\x0a<h2>Developmen\
+t recommendation\
+s</h2>\x0a<p>The ap\
+p is written in \
+Python3 (<strong\
+>version 3.15</s\
+trong> and newer\
+) and PySide6 (6\
+.2 and\x0anewer).</\
+p>\x0a<h3>Designer<\
+/h3>\x0a<p>All GUIs\
+ were desgned by\
+ Qt's Designer. \
+To provide a con\
+sistent applicat\
+ion\x0abuild I stro\
+ngly recommend t\
+o translate the \
+ui files to Pyth\
+on:</p>\x0a<p><code\
+>pyside6-uic Mai\
+nWindow.ui -o Ma\
+inWindow_ui.py</\
+code></p>\x0a<p>and\
+</p>\x0a<p><code>py\
+side6-uic PlotWi\
+ndow.ui -o PlotW\
+indow_ui.py</cod\
+e></p>\x0a<h3>Resou\
+rces</h3>\x0a<p>To \
+iclude all neces\
+sary resources y\
+ou need the Qt r\
+esource system (\
+<code>.qrc</code\
+>)\x0aprovided by P\
+ySide6 from Qt: \
+\x22pyside6-rcc\x22 (i\
+ncluded already \
+in the \x22pyside6\x22\
+\x0apackage):</p>\x0a<\
+p><code>pyside6-\
+rcc resources.qr\
+c -o resources_r\
+c.py</code></p>\x0a\
+<p>This file con\
+tains all \x22style\
+s\x22 as text and t\
+he images and so\
+unds as binary\x0ac\
+ode. On macOS I \
+used this comman\
+d to transform M\
+P3 files to WAV \
+files:</p>\x0a<p><c\
+ode>afconvert -f\
+ WAVE -d LEI16 &\
+lt;input&gt;.mp3\
+ &lt;output&gt;.\
+wav</code></p>\x0a<\
 h3>Build</h3>\x0a<p\
 >To build a stan\
 dalone app you n\
@@ -90,88 +102,355 @@ ndows 11:\x5c\x0a<code\
 oconsole --onefi\
 le --icon=ui/Cal\
 culator.ico main\
-.py</code></p>\
-\x00\x00\x04\xee\
+.py</code></p>\x0a<\
+h2>Download &amp\
+; Installation</\
+h2>\x0a<h3>macOS</h\
+3>\x0a<ul>\x0a<li><str\
+ong><a href=\x22htt\
+ps://github.com\x22\
+>Direct download\
+ (.dmg)</a></str\
+ong> <em>(Newest\
+ version)</em></\
+li>\x0a<li>You may \
+find older versi\
+ons at the <a hr\
+ef=\x22https://gith\
+ub.com\x22>release \
+site</a>.</li>\x0a<\
+/ul>\x0a<h4>Install\
+ation</h4>\x0a<ol>\x0a\
+<li>Download the\
+ DMG file and op\
+en it via double\
+ click.</li>\x0a<li\
+>Move the app to\
+ your <strong>Ap\
+plications</stro\
+ng> folder (<cod\
+e>Applications</\
+code>).<blockquo\
+te>\x0a<p>[IMPORTAN\
+T]\x0a<strong>Initi\
+al Launch Notice\
+:</strong> Becau\
+se this applicat\
+ion is not signe\
+d via the\x0a  Mac \
+App Store, macOS\
+ Gatekeeper may \
+block its initia\
+l execution. On \
+newer\x0a  versions\
+ of macOS (Sequo\
+ia and later), r\
+ight-clicking to\
+ bypass this\x0a  w\
+arning is no lon\
+ger supported.</\
+p>\x0a<p>Should the\
+ application be \
+blocked:\x0a1. Dism\
+iss the warning \
+prompt.\x0a2. Navig\
+ate to <strong>S\
+ystem Settings &\
+gt; Privacy &amp\
+; Security</stro\
+ng>.\x0a3. Scroll d\
+own to the <stro\
+ng>Security</str\
+ong> section and\
+ select <strong>\
+Open Anyway</str\
+ong>.</p>\x0a<p>Fol\
+lowing this init\
+ial authorizatio\
+n, the applicati\
+on will launch n\
+ormally\x0a  via do\
+uble-click.</p>\x0a\
+</blockquote>\x0a</\
+li>\x0a</ol>\x0a<h2>No\
+tes of thanks</h\
+2>\x0a<ul>\x0a<li><cod\
+e>ui/error.wav</\
+code>:\x0a  Sound E\
+ffect by\x0a  <a hr\
+ef=\x22https://pixa\
+bay.com/de/users\
+/audley_fergine-\
+32337609/?utm_so\
+urce=link-attrib\
+ution&amp;utm_me\
+dium=referral&am\
+p;utm_campaign=m\
+usic&amp;utm_con\
+tent=280037\x22>Han\
+ifi \xc5\x9eahin</a>\x0a \
+ from\x0a  <a href=\
+\x22https://pixabay\
+.com/sound-effec\
+ts//?utm_source=\
+link-attribution\
+&amp;utm_medium=\
+referral&amp;utm\
+_campaign=music&\
+amp;utm_content=\
+280037\x22>Pixabay<\
+/a></li>\x0a<li><co\
+de>ui/btn_key.wa\
+v</code>:\x0a  Soun\
+d Effect by\x0a  <a\
+ href=\x22https://p\
+ixabay.com/de/us\
+ers/vadim_makes_\
+sound-54823268/?\
+utm_source=link-\
+attribution&amp;\
+utm_medium=refer\
+ral&amp;utm_camp\
+aign=music&amp;u\
+tm_content=54787\
+3\x22>Vadim</a>\x0a  f\
+rom\x0a  <a href=\x22h\
+ttps://pixabay.c\
+om//?utm_source=\
+link-attribution\
+&amp;utm_medium=\
+referral&amp;utm\
+_campaign=music&\
+amp;utm_content=\
+547873\x22>Pixabay<\
+/a></li>\x0a<li><co\
+de>ui/toogle.wav\
+</code>:\x0a  Sound\
+ Effect by\x0a  <a \
+href=\x22https://pi\
+xabay.com/de/use\
+rs/milanwulf-206\
+6474/?utm_source\
+=link-attributio\
+n&amp;utm_medium\
+=referral&amp;ut\
+m_campaign=music\
+&amp;utm_content\
+=166328\x22>Milan W\
+ulf</a>\x0a  from\x0a \
+ <a href=\x22https:\
+//pixabay.com/so\
+und-effects//?ut\
+m_source=link-at\
+tribution&amp;ut\
+m_medium=referra\
+l&amp;utm_campai\
+gn=music&amp;utm\
+_content=166328\x22\
+>Pixabay</a></li\
+>\x0a</ul>\
+\x00\x00\x0c~\
 #\
  qtCalc\x0a\x0aCalcula\
 tor written with\
  Python 3 and Py\
-Side 6\x0a\x0a## Devel\
-opment recommend\
-ations\x0a\x0aThe app \
-is written in Py\
-thon3 (**version\
- 3.15** and newe\
-r) and PySide6 (\
-6.2 and\x0anewer).\x0a\
-\x0a### Designer\x0a\x0aA\
-ll GUIs were des\
-gned by Qt's Des\
-igner. To provid\
-e a consistent a\
-pplication\x0abuild\
- I strongly reco\
-mmend to tanslat\
-e the ui files t\
-o Python:\x0a\x0a`pysi\
-de6-uic MainWind\
-ow.ui -o MainWin\
-dow_ui.py`\x0a\x0aand\x0a\
-\x0a`pyside6-uic Pl\
-otWindow.ui -o P\
-lotWindow_ui.py`\
-\x0a\x0a### Resources\x0a\
-\x0aTo iclude all n\
-ecessary resourc\
-es you need the \
-Qt resource syst\
-em (`.qrc`)\x0aprov\
-ided by PySide6 \
-from Qt: \x22pyside\
-6-rcc\x22 (included\
- already in the \
-\x22pyside6\x22\x0apackag\
-e):\x0a\x0a`pyside6-rc\
-c resources.qrc \
--o resources_rc.\
-py`\x0a\x0aThis file c\
-ontains all \x22sty\
-les\x22 as text and\
- the images and \
-sounds as binary\
-\x0acode. On macOS \
-I used this comm\
-and to transform\
- MP3 files to WA\
-V files:\x0a\x0a`afcon\
-vert -f WAVE -d \
-LEI16 <input>.mp\
-3 <output>.wav`\x0a\
-\x0a### Build\x0a\x0aTo b\
-uild a standalon\
-e app you need \x22\
-pyinstaller\x22. Yo\
-u have to instal\
-l it first:\x0a\x0a`pi\
-p install pyinst\
-aller`\x0a\x0aIn the n\
-ext step you hav\
-e to change in t\
-he directory whe\
-re \x22main.py\x22 is \
-and\x0aexecute the \
-following line i\
-n a terminal:\x0a\x0am\
-acOS:\x5c\x0a`pyinstal\
-ler --windowed -\
--icon=ui/icon.ic\
-ns --name=qtCalc\
- main.py`\x0a\x0aWindo\
-ws 11:\x5c\x0a`pyinsta\
-ller --noconsole\
- --onefile --ico\
-n=ui/Calculator.\
-ico main.py`\x0a\
+Side 6 (Qt GUI f\
+ramework for Pyt\
+hon)\x0a\x0a## Develop\
+ment recommendat\
+ions\x0a\x0aThe app is\
+ written in Pyth\
+on3 (**version 3\
+.15** and newer)\
+ and PySide6 (6.\
+2 and\x0anewer).\x0a\x0a#\
+## Designer\x0a\x0aAll\
+ GUIs were desgn\
+ed by Qt's Desig\
+ner. To provide \
+a consistent app\
+lication\x0abuild I\
+ strongly recomm\
+end to translate\
+ the ui files to\
+ Python:\x0a\x0a`pysid\
+e6-uic MainWindo\
+w.ui -o MainWind\
+ow_ui.py`\x0a\x0aand\x0a\x0a\
+`pyside6-uic Plo\
+tWindow.ui -o Pl\
+otWindow_ui.py`\x0a\
+\x0a### Resources\x0a\x0a\
+To iclude all ne\
+cessary resource\
+s you need the Q\
+t resource syste\
+m (`.qrc`)\x0aprovi\
+ded by PySide6 f\
+rom Qt: \x22pyside6\
+-rcc\x22 (included \
+already in the \x22\
+pyside6\x22\x0apackage\
+):\x0a\x0a`pyside6-rcc\
+ resources.qrc -\
+o resources_rc.p\
+y`\x0a\x0aThis file co\
+ntains all \x22styl\
+es\x22 as text and \
+the images and s\
+ounds as binary\x0a\
+code. On macOS I\
+ used this comma\
+nd to transform \
+MP3 files to WAV\
+ files:\x0a\x0a`afconv\
+ert -f WAVE -d L\
+EI16 <input>.mp3\
+ <output>.wav`\x0a\x0a\
+### Build\x0a\x0aTo bu\
+ild a standalone\
+ app you need \x22p\
+yinstaller\x22. You\
+ have to install\
+ it first:\x0a\x0a`pip\
+ install pyinsta\
+ller`\x0a\x0aIn the ne\
+xt step you have\
+ to change in th\
+e directory wher\
+e \x22main.py\x22 is a\
+nd\x0aexecute the f\
+ollowing line in\
+ a terminal:\x0a\x0ama\
+cOS:\x5c\x0a`pyinstall\
+er --windowed --\
+icon=ui/icon.icn\
+s --name=qtCalc \
+main.py`\x0a\x0aWindow\
+s 11:\x5c\x0a`pyinstal\
+ler --noconsole \
+--onefile --icon\
+=ui/Calculator.i\
+co main.py`\x0a\x0a## \
+Download & Insta\
+llation\x0a\x0a### mac\
+OS\x0a\x0a* **[Direct \
+download (.dmg)]\
+(https://github.\
+com)** *(Newest \
+version)*\x0a* You \
+may find older v\
+ersions at the [\
+release site](ht\
+tps://github.com\
+).\x0a\x0a#### Install\
+ation\x0a\x0a1. Downlo\
+ad the DMG file \
+and open it via \
+double click.\x0a2.\
+ Move the app to\
+ your **Applicat\
+ions** folder (`\
+Applications`).\x0a\
+> [IMPORTANT]\x0a> \
+**Initial Launch\
+ Notice:** Becau\
+se this applicat\
+ion is not signe\
+d via the\x0a  Mac \
+App Store, macOS\
+ Gatekeeper may \
+block its initia\
+l execution. On \
+newer\x0a  versions\
+ of macOS (Sequo\
+ia and later), r\
+ight-clicking to\
+ bypass this\x0a  w\
+arning is no lon\
+ger supported.\x0a>\
+\x0a> Should the ap\
+plication be blo\
+cked:\x0a> 1. Dismi\
+ss the warning p\
+rompt.\x0a> 2. Navi\
+gate to **System\
+ Settings > Priv\
+acy & Security**\
+.\x0a> 3. Scroll do\
+wn to the **Secu\
+rity** section a\
+nd select **Open\
+ Anyway**.\x0a>\x0a> F\
+ollowing this in\
+itial authorizat\
+ion, the applica\
+tion will launch\
+ normally\x0a  via \
+double-click.\x0a\x0a#\
+# Notes of thank\
+s\x0a\x0a- `ui/error.w\
+av`:\x0a  Sound Eff\
+ect by\x0a  [Hanifi\
+ \xc5\x9eahin](https:/\
+/pixabay.com/de/\
+users/audley_fer\
+gine-32337609/?u\
+tm_source=link-a\
+ttribution&utm_m\
+edium=referral&u\
+tm_campaign=musi\
+c&utm_content=28\
+0037)\x0a  from\x0a  [\
+Pixabay](https:/\
+/pixabay.com/sou\
+nd-effects//?utm\
+_source=link-att\
+ribution&utm_med\
+ium=referral&utm\
+_campaign=music&\
+utm_content=2800\
+37)\x0a- `ui/btn_ke\
+y.wav`:\x0a  Sound \
+Effect by\x0a  [Vad\
+im](https://pixa\
+bay.com/de/users\
+/vadim_makes_sou\
+nd-54823268/?utm\
+_source=link-att\
+ribution&utm_med\
+ium=referral&utm\
+_campaign=music&\
+utm_content=5478\
+73)\x0a  from\x0a  [Pi\
+xabay](https://p\
+ixabay.com//?utm\
+_source=link-att\
+ribution&utm_med\
+ium=referral&utm\
+_campaign=music&\
+utm_content=5478\
+73)\x0a- `ui/toogle\
+.wav`:\x0a  Sound E\
+ffect by\x0a  [Mila\
+n Wulf](https://\
+pixabay.com/de/u\
+sers/milanwulf-2\
+066474/?utm_sour\
+ce=link-attribut\
+ion&utm_medium=r\
+eferral&utm_camp\
+aign=music&utm_c\
+ontent=166328)\x0a \
+ from\x0a  [Pixabay\
+](https://pixaba\
+y.com/sound-effe\
+cts//?utm_source\
+=link-attributio\
+n&utm_medium=ref\
+erral&utm_campai\
+gn=music&utm_con\
+tent=166328)\x0a\
 \x00\x00\x94\x09\
 \x00\
 \x03\x16\x00x\xda\xec\xbdw|\x14U\xf7?>ek\
@@ -96614,38 +96893,38 @@ qt_resource_struct = b"\
 \x00\x00\x004\x00\x02\x00\x00\x00\x0f\x00\x00\x00\x04\
 \x00\x00\x00\x00\x00\x00\x00\x00\
 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\
-\x00\x00\x01\xa2\x0dA\x8c9\
-\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x01\x00\x00\x053\
-\x00\x00\x01\xa26\x8b^\x9c\
-\x00\x00\x00>\x00\x01\x00\x00\x00\x01\x00\x00\x0a%\
+\x00\x00\x01\xa27\x03\x0b4\
+\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x01\x00\x00\x0f\x0c\
+\x00\x00\x01\xa26\xf7\x5c\x83\
+\x00\x00\x00>\x00\x01\x00\x00\x00\x01\x00\x00\x1b\x8e\
 \x00\x00\x01\xa26g{\xaa\
-\x00\x00\x00Z\x00\x00\x00\x00\x00\x01\x00\x00\x9e2\
+\x00\x00\x00Z\x00\x00\x00\x00\x00\x01\x00\x00\xaf\x9b\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x01\x90\x00\x00\x00\x00\x00\x01\x00\x07\x03\xf2\
+\x00\x00\x01\x90\x00\x00\x00\x00\x00\x01\x00\x07\x15[\
 \x00\x00\x01\xa2\x0dA\x8c\x16\
-\x00\x00\x01r\x00\x00\x00\x00\x00\x01\x00\x04\xdf\x01\
+\x00\x00\x01r\x00\x00\x00\x00\x00\x01\x00\x04\xf0j\
 \x00\x00\x01\xa1\xc0\xd6\x1a\x9e\
-\x00\x00\x00v\x00\x00\x00\x00\x00\x01\x00\x00\xa4\xee\
+\x00\x00\x00v\x00\x00\x00\x00\x00\x01\x00\x00\xb6W\
 \x00\x00\x01\xa26\x8cz\xe0\
-\x00\x00\x01\x04\x00\x00\x00\x00\x00\x01\x00\x03\x1a\xcf\
+\x00\x00\x01\x04\x00\x00\x00\x00\x00\x01\x00\x03,8\
 \x00\x00\x01\xa1\xba\xe2\x1bb\
-\x00\x00\x01\xc2\x00\x00\x00\x00\x00\x01\x00\x17\x87\x83\
+\x00\x00\x01\xc2\x00\x00\x00\x00\x00\x01\x00\x17\x98\xec\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x01B\x00\x00\x00\x00\x00\x01\x00\x03E:\
+\x00\x00\x01B\x00\x00\x00\x00\x00\x01\x00\x03V\xa3\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x01*\x00\x00\x00\x00\x00\x01\x00\x03>\xc8\
+\x00\x00\x01*\x00\x00\x00\x00\x00\x01\x00\x03P1\
 \x00\x00\x01\xa1\xf0\x00\x94%\
-\x00\x00\x00\xaa\x00\x00\x00\x00\x00\x01\x00\x02\xea\x0b\
+\x00\x00\x00\xaa\x00\x00\x00\x00\x00\x01\x00\x02\xfbt\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x00\x8e\x00\x00\x00\x00\x00\x01\x00\x02\xe2\xf2\
+\x00\x00\x00\x8e\x00\x00\x00\x00\x00\x01\x00\x02\xf4[\
 \x00\x00\x01\xa1\xf0\x00\x94'\
-\x00\x00\x01\xa8\x00\x00\x00\x00\x00\x01\x00\x17\x80\xc4\
+\x00\x00\x01\xa8\x00\x00\x00\x00\x00\x01\x00\x17\x92-\
 \x00\x00\x01\xa1\xf0\x00\x94%\
-\x00\x00\x00\xc6\x00\x00\x00\x00\x00\x01\x00\x02\xf1\x0a\
+\x00\x00\x00\xc6\x00\x00\x00\x00\x00\x01\x00\x03\x02s\
 \x00\x00\x01\xa1\xf0\x00\x94%\
-\x00\x00\x01X\x00\x00\x00\x00\x00\x01\x00\x03K\xfd\
-\x00\x00\x01\xa26\x80\xcc\x7f\
-\x00\x00\x00\xde\x00\x00\x00\x00\x00\x01\x00\x02\xf6\xd4\
+\x00\x00\x01X\x00\x00\x00\x00\x00\x01\x00\x03]f\
+\x00\x00\x01\xa26\xf6S\xd9\
+\x00\x00\x00\xde\x00\x00\x00\x00\x00\x01\x00\x03\x08=\
 \x00\x00\x01\xa1\xba\xe2\x1ba\
 "
 

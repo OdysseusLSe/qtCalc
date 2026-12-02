@@ -1,11 +1,11 @@
 <h1>qtCalc</h1>
-<p>Calculator written with Python 3 and PySide 6</p>
+<p>Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python)</p>
 <h2>Development recommendations</h2>
 <p>The app is written in Python3 (<strong>version 3.15</strong> and newer) and PySide6 (6.2 and
 newer).</p>
 <h3>Designer</h3>
 <p>All GUIs were desgned by Qt's Designer. To provide a consistent application
-build I strongly recommend to tanslate the ui files to Python:</p>
+build I strongly recommend to translate the ui files to Python:</p>
 <p><code>pyside6-uic MainWindow.ui -o MainWindow_ui.py</code></p>
 <p>and</p>
 <p><code>pyside6-uic PlotWindow.ui -o PlotWindow_ui.py</code></p>
@@ -14,7 +14,9 @@ build I strongly recommend to tanslate the ui files to Python:</p>
 provided by PySide6 from Qt: "pyside6-rcc" (included already in the "pyside6"
 package):</p>
 <p><code>pyside6-rcc resources.qrc -o resources_rc.py</code></p>
-<p>This file contains all "styles" as text and the images as binary code.</p>
+<p>This file contains all "styles" as text and the images and sounds as binary
+code. On macOS I used this command to transform MP3 files to WAV files:</p>
+<p><code>afconvert -f WAVE -d LEI16 &lt;input&gt;.mp3 &lt;output&gt;.wav</code></p>
 <h3>Build</h3>
 <p>To build a standalone app you need "pyinstaller". You have to install it first:</p>
 <p><code>pip install pyinstaller</code></p>
@@ -24,3 +26,45 @@ execute the following line in a terminal:</p>
 <code>pyinstaller --windowed --icon=ui/icon.icns --name=qtCalc main.py</code></p>
 <p>Windows 11:\
 <code>pyinstaller --noconsole --onefile --icon=ui/Calculator.ico main.py</code></p>
+<h2>Download &amp; Installation</h2>
+<h3>macOS</h3>
+<ul>
+<li><strong><a href="https://github.com">Direct download (.dmg)</a></strong> <em>(Newest version)</em></li>
+<li>You may find older versions at the <a href="https://github.com">release site</a>.</li>
+</ul>
+<h4>Installation</h4>
+<ol>
+<li>Download the DMG file and open it via double click.</li>
+<li>Move the app to your <strong>Applications</strong> folder (<code>Applications</code>).<blockquote>
+<p>[IMPORTANT]
+<strong>Initial Launch Notice:</strong> Because this application is not signed via the
+  Mac App Store, macOS Gatekeeper may block its initial execution. On newer
+  versions of macOS (Sequoia and later), right-clicking to bypass this
+  warning is no longer supported.</p>
+<p>Should the application be blocked:
+1. Dismiss the warning prompt.
+2. Navigate to <strong>System Settings &gt; Privacy &amp; Security</strong>.
+3. Scroll down to the <strong>Security</strong> section and select <strong>Open Anyway</strong>.</p>
+<p>Following this initial authorization, the application will launch normally
+  via double-click.</p>
+</blockquote>
+</li>
+</ol>
+<h2>Notes of thanks</h2>
+<ul>
+<li><code>ui/error.wav</code>:
+  Sound Effect by
+  <a href="https://pixabay.com/de/users/audley_fergine-32337609/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=280037">Hanifi Şahin</a>
+  from
+  <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=280037">Pixabay</a></li>
+<li><code>ui/btn_key.wav</code>:
+  Sound Effect by
+  <a href="https://pixabay.com/de/users/vadim_makes_sound-54823268/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=547873">Vadim</a>
+  from
+  <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=547873">Pixabay</a></li>
+<li><code>ui/toogle.wav</code>:
+  Sound Effect by
+  <a href="https://pixabay.com/de/users/milanwulf-2066474/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=166328">Milan Wulf</a>
+  from
+  <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=166328">Pixabay</a></li>
+</ul>
