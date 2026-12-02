@@ -26,7 +26,10 @@ package):
 
 `pyside6-rcc resources.qrc -o resources_rc.py`
 
-This file contains all "styles" as text and the images as binary code.
+This file contains all "styles" as text and the images and sounds as binary
+code. On macOS I used this command to transform MP3 files to WAV files:
+
+`afconvert -f WAVE -d LEI16 <input>.mp3 <output>.wav`
 
 ### Build
 

@@ -29,9 +29,10 @@ np.set_printoptions(precision=16)
 
 from platformdirs import user_log_path
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QBrush, QColor, QIcon
 from PySide6 import QtWidgets
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QBrush, QColor, QIcon
+from PySide6.QtMultimedia import QSoundEffect
 from PySide6.QtWidgets import QLabel, QListWidgetItem, QMainWindow, QPushButton
 
 from MainWindow_ui import Ui_MainWindow
@@ -44,7 +45,7 @@ from Logging import Logging
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.112"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -79,10 +80,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
+        # Preload sounds for button clicks and pressed keys
+        self.preload_sounds()
+
         all_buttons = self.findChildren(QPushButton)
         for button in all_buttons:
             if button != self.btn_RAD and button != self.btn_DEG:
                 button.clicked.connect(self.on_button_clicked)
+                button.clicked.connect(self.btn_key_sound.play)
 
         self.advanced_operator()
         self.button_mapping()
@@ -531,14 +536,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.log.write(f"expression={expression}")
 
         except ZeroDivisionError:
+            self.error_sound.play()
             error_log = f"{expression} -> Error: Division by zero!"
             self.expression_to_history(error_log, "Error")
 
         except IndexError:
+            self.error_sound.play()
             error_log = f"{expression} -> Error: Insufficient operands or parentheses!"
             self.expression_to_history(error_log, "Error")
 
         except Exception as e:
+            self.error_sound.play()
             error_log = f"{expression} -> Error: {str(e)}"
             self.expression_to_history(error_log, "Error")
 
@@ -928,6 +936,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def keyPressEvent(self, event):
         self.log.entry("keyPressEvent({event})")
 
+        self.btn_key_sound.play()
+
         key_text = event.text()
         self.log.write(f"event.text()='{event.text()}'")
         self.log.write(f"event.key()='{event.key()}'")
@@ -1033,6 +1043,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.log.write(f"insert_text={insert_text}")
         else:
             # Errorneous expression will be ignored.
+            self.error_sound.play()
             self.status_lbl.setText("Errorneous expression ignored!")
             self.log.write("Errorneous expression ignored!")
             self.log.exit("on_item_double_clicked")
@@ -1063,6 +1074,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # Check if at least variable 'x' exists.
         expression  = self.expression_line.text()
         if "x" not in expression:
+            self.error_sound.play()
             self.status_lbl.setText("Missing primary variable 'x'")
             self.log.warning("Missing primary variable 'x'!")
             self.log.exit("plot_expression")
@@ -1071,6 +1083,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # Use '=' as equivalent to 'Plot' button.
         new_char = "="
         if not self.is_input_valid(new_char):
+            self.error_sound.play()
             self.status_lbl.setText("Expression is not valid!")
             self.log.warning("is_input_valid(=)=False")
             self.log.exit("plot_expression")
@@ -1094,6 +1107,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.plot_3d.activateWindow()
                 self.plot_3d.add_plot(expression)
             else:
+                self.error_sound.play()
                 self.status_lbl.setText("Internal error: plotting not available!")
                 self.log.error("Internal error: plotting not available!")
         else:
@@ -1114,12 +1128,40 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.plot_2d.activateWindow()
                 self.plot_2d.add_plot(expression)
             else:
+                self.error_sound.play()
                 self.status_lbl.setText("Internal error: plotting not available!")
                 self.log.error("Internal error: plotting not available!")
 
         self.expression_to_history(expression, "Plot")
 
         self.log.exit("plot_expression")
+
+    #
+    # -----------------------------------------------
+    #
+
+    def preload_sounds(self):
+        self.log.entry("preload_sounds()")
+
+        self.error_sound = QSoundEffect()
+        self.error_sound.setSource(
+            QUrl.fromLocalFile(":ui/error.wav")
+        )
+        self.error_sound.setVolume(1.0)
+
+        self.btn_key_sound = QSoundEffect()
+        self.btn_key_sound.setSource(
+            QUrl.fromLocalFile(":ui/btn_key.wav")
+        )
+        self.btn_key_sound.setVolume(1.0)
+
+        self.toggle_sound = QSoundEffect()
+        self.toggle_sound.setSource(
+            QUrl.fromLocalFile(":ui/toggle.wav")
+        )
+        self.toggle_sound.setVolume(1.0)
+
+        self.log.exit("preload_sounds()")
 
     #
     # -----------------------------------------------
@@ -1197,6 +1239,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         button_name = button.objectName()
 
         if button_name == "btn_DEG" and not self.DEG:
+            self.toggle_sound.play()
             self.log.write("Switch to degree.")
             self.DEG = True
             self.btn_DEG.setStyleSheet("""
@@ -1214,6 +1257,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 """)
 
         if button_name == "btn_RAD" and not self.RAD:
+            self.toggle_sound.play()
             self.log.write("Switch to radiant.")
             self.RAD = True
             self.btn_RAD.setStyleSheet("""

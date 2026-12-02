@@ -1,11 +1,5 @@
 <!DOCTYPE RCC><RCC version="1.0">
 <qresource prefix="/">
-    <!-- Styles -->
-    <file>ui/aluminum.jpg</file>
-    <!-- Icons -->
-    <file>ui/delete_black.png</file>
-    <file>ui/delete_white.png</file>
-    <file>ui/icon.icns</file>
     <!-- Color palettes -->
     <file>ui/cividis.png</file>
     <file>ui/plasma.png</file>
@@ -15,8 +9,22 @@
     <file>ui/Blues.png</file>
     <file>ui/Purples.png</file>
     <file>ui/Greys.png</file>
+
     <!-- Documentation -->
     <file>README.md</file>
     <file>README.html</file>
+
+    <!-- Icons -->
+    <file>ui/delete_black.png</file>
+    <file>ui/delete_white.png</file>
+    <file>ui/icon.icns</file>
+
+    <!-- Sounds -->
+    <file>ui/btn_key.wav</file>
+    <file>ui/error.wav</file>
+    <file>ui/toggle.wav</file>
+
+    <!-- Styles -->
+    <file>ui/aluminum.jpg</file>
 </qresource>
 </RCC>
