@@ -45,7 +45,7 @@ from Logging import Logging
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "1.112"
+APP_VERSION = "1.113"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -79,6 +79,36 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.log.warning("Cannot load window icon!")
 
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
+        self.btn_2d.setText("2D")
+        self.btn_2d.setStyleSheet(
+            "background-color: lightgrey;"
+            "color: black;"
+            "font-size: 25pt; padding: 0px 5px;"
+        )
+
+        self.btn_3d.setText("3D")
+        self.btn_3d.setStyleSheet(
+            "background-color: lightgrey;"
+            "color: black;"
+            "font-size: 25pt; padding: 0px 5px;"
+        )
+
+        self.sound_on  = "\U0001F508"
+        self.sound_off = "\U0001F507"
+        self.btn_sound.setText(self.sound_on)
+        self.btn_sound.setStyleSheet(
+            "background-color: lightgrey;"
+            "color: black;"
+            "font-size: 25pt; padding: 0px 5px;"
+        )
+
+        self.btn_quit.setText("⇥")
+        self.btn_quit.setStyleSheet(
+            "background-color: lightgrey;"
+            "color: black;"
+            "font-size: 25pt; padding: 0px 5px;"
+        )
 
         # Preload sounds for button clicks and pressed keys
         self.preload_sounds()
