@@ -33,7 +33,13 @@ from PySide6 import QtWidgets
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QBrush, QColor, QIcon
 from PySide6.QtMultimedia import QSoundEffect
-from PySide6.QtWidgets import QLabel, QListWidgetItem, QMainWindow, QPushButton
+from PySide6.QtWidgets import (
+    QLabel,
+    QListWidgetItem,
+    QMainWindow,
+    QMessageBox,
+    QPushButton
+)
 
 from MainWindow_ui import Ui_MainWindow
 
@@ -94,17 +100,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             "font-size: 25pt; padding: 0px 5px;"
         )
 
-        self.sound_on  = "\U0001F508"
-        self.sound_off = "\U0001F507"
-        self.btn_sound.setText(self.sound_on)
+        self.sound_on_code  = "\U0001F508"
+        self.sound_off_code = "\U0001F507"
+        self.btn_sound.setText(self.sound_on_code)
         self.btn_sound.setStyleSheet(
             "background-color: lightgrey;"
             "color: black;"
             "font-size: 25pt; padding: 0px 5px;"
         )
 
-        self.btn_quit.setText("⇥")
-        self.btn_quit.setStyleSheet(
+        self.btn_exit.setText("⇥")
+        self.btn_exit.setStyleSheet(
             "background-color: lightgrey;"
             "color: black;"
             "font-size: 25pt; padding: 0px 5px;"
@@ -721,6 +727,27 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    #
+
+    def exit(self):
+        self.log.entry("exit()")
+
+        exit_dlg = QMessageBox(self)
+        exit_dlg.setWindowTitle("Exit the application")
+        exit_dlg.setText("Exit the application?")
+        exit_dlg.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
+        exit_dlg.setIcon(QMessageBox.Question)
+        button = exit_dlg.exec()
+
+        if button == QMessageBox.No:
+            self.log.exit("exit")
+            return
+
+        self.log.exit("exit")
+        app.quit()
+
+    #
+    # -----------------------------------------------
     # Add current expression to history list
     # -----------------------------------------------
     #
@@ -896,7 +923,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.status_lbl.setText("Checking for special button")
 
         if button_name == "btn_clear":
-            self.log.write("Clear current expression and reset the display.")
+            self.log.write("---> self.expression_line.setText('')")
             self.expression_line.setText("")
             value = True
 
@@ -909,7 +936,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             value = True
 
         elif button_name == "btn_Mplus":
-            self.log.write("Add current result to memory.")
+            self.log.write("---> self.memory_list.addItem(f'{self.result}')")
             if hasattr(self, 'result') and self.result is not None:
                 self.memory_list.addItem(f"{self.result}")
                 self.memory_index += 1
@@ -917,7 +944,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             value = True
 
         elif button_name == "btn_MC":
-            self.log.write("Clear the memory.")
+            self.log.write("---> self.memory_list.clear()")
             self.memory_list.clear()
             self.memory_index = -1
             value = True
@@ -936,19 +963,39 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             value = True
 
         elif button_name == "btn_left":
+            self.log.write("---> self.expression_line.cursorBackward(False)")
             self.expression_line.cursorBackward(False)
             value = True
 
         elif button_name == "btn_right":
+            self.log.write("---> self.expression_line.cursorForward(False)")
             self.expression_line.cursorForward(False)
             value = True
 
         elif button_name == "btn_plot":
+            self.log.write("---> self.plot_expression()")
             self.plot_expression()
             value = True
 
         elif button_name == "btn_2nd":
+            self.log.write("---> self.toggle_the_2nd()")
             self.toggle_the_2nd()
+            value = True
+
+        elif button_name == "btn_sound":
+            self.log.write("---> self.toggle_sound_on_off()")
+            self.toggle_sound_on_off()
+            value = True
+
+        elif button_name == "btn_exit":
+            self.log.write("---> self.exit()")
+            self.exit()
+            value = True
+
+        elif button_name == "btn_2d":
+            value = True
+
+        elif button_name == "btn_3d":
             value = True
 
         else:
@@ -1191,6 +1238,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         )
         self.toggle_sound.setVolume(1.0)
 
+        self.sound = True
+
         self.log.exit("preload_sounds()")
 
     #
@@ -1305,6 +1354,30 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 """)
 
         self.log.exit("deg_rad_toggle")
+
+    #
+    # -----------------------------------------------
+    #
+
+    def toggle_sound_on_off(self):
+        self.log.entry("toggle_sound_on_off()")
+
+        if self.sound:
+            self.error_sound.setVolume(0.0)
+            self.btn_key_sound.setVolume(0.0)
+            self.toggle_sound.setVolume(0.0)
+            self.btn_sound.setText(self.sound_off_code)
+            self.sound = False
+            self.log.write("Sound is OFF.")
+        else:
+            self.error_sound.setVolume(1.0)
+            self.btn_key_sound.setVolume(1.0)
+            self.toggle_sound.setVolume(1.0)
+            self.btn_sound.setText(self.sound_on_code)
+            self.sound = True
+            self.log.write("Sound is ON.")
+
+        self.log.exit("toggle_sound_on_off")
 
     #
     # -----------------------------------------------

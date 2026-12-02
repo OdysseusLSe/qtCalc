@@ -60,10 +60,10 @@ class Ui_MainWindow(object):
 
         self.toggle_hlayout.addWidget(self.btn_sound)
 
-        self.btn_quit = QPushButton(self.centralwidget)
-        self.btn_quit.setObjectName(u"btn_quit")
+        self.btn_exit = QPushButton(self.centralwidget)
+        self.btn_exit.setObjectName(u"btn_exit")
 
-        self.toggle_hlayout.addWidget(self.btn_quit)
+        self.toggle_hlayout.addWidget(self.btn_exit)
 
 
         self.verticalLayout.addLayout(self.toggle_hlayout)
@@ -818,7 +818,7 @@ class Ui_MainWindow(object):
         self.btn_2d.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
         self.btn_3d.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
         self.btn_sound.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
-        self.btn_quit.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
+        self.btn_exit.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
         self.btn_comma.setText(QCoreApplication.translate("MainWindow", u",", None))
         self.btn_sqrt.setText(QCoreApplication.translate("MainWindow", u"\u221a", None))
         self.btn_cos.setText(QCoreApplication.translate("MainWindow", u"cos", None))

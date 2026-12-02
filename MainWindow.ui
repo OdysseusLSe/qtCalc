@@ -78,7 +78,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="btn_quit">
+         <widget class="QPushButton" name="btn_exit">
           <property name="text">
            <string>PushButton</string>
           </property>
