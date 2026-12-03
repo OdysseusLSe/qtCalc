@@ -27,6 +27,7 @@ import logging as pylog
 import numpy as np
 np.set_printoptions(precision=16)
 
+from osarch import detect_system_architecture
 from platformdirs import user_log_path
 
 from PySide6 import QtWidgets
@@ -51,7 +52,7 @@ from Logging import Logging
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "1.115"
+APP_VERSION = "1.116"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -64,7 +65,7 @@ OS_NAME     = platform.system()
 
 class MainWindow(QMainWindow, Ui_MainWindow):
 
-    def __init__(self, path_2_icon):
+    def __init__(self, path_2_icon, expression=""):
         super().__init__()
         self.setupUi(self)
         self.log = Logging("MainWindow")
@@ -72,7 +73,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.setWindowTitle(f"{APP_NAME} {APP_VERSION}")
 
         self.log.write(f"--- {APP_NAME} {APP_VERSION} ---")
-        self.log.entry(f"__init__('{path_2_icon}')")
+        self.log.entry(f"__init__('{path_2_icon}','{expression}')")
 
         self.status_lbl = QLabel("Ready")
         self.status_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -128,8 +129,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.advanced_operator()
         self.button_mapping()
 
-        self.expression_line.setFocus()
-
         self.history_list.model().rowsInserted.connect(
             self.history_list.scrollToBottom
         )
@@ -147,7 +146,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             color: green;
             border: 1 solid;
             padding: 3;
-            """)
+        """)
         self.btn_RAD.clicked.connect(self.toggle_deg_rad)
 
         self.DEG = False
@@ -156,14 +155,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             color: salmon;
             border: 1 solid;
             padding: 3;
-            """)
+        """)
         self.btn_DEG.clicked.connect(self.toggle_deg_rad)
 
         self.setStyleSheet("""
             QMainWindow#MainWindow {
                 border-image: url(:/ui/aluminum.jpg) 0 0 0 0 stretch stretch;
             }
-            """)
+        """)
 
         # For 2D plots (see method 'plot_expression')
         self.curve = False
@@ -172,6 +171,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # For 3D plots (see method 'plot_expression')
         self.surface = False
         self.is_3d_visible = False
+
+        if expression:
+            self.expression_line.setText(expression)
+            if "x" in expression:
+                self.log.write("At least one unknown variable --> 2D/3D-plot")
+                self.plot_expression()
+            else:
+                self.log.write("Trigger evaluation of expression.")
+                self.evaluate_expression(expression)
 
         self.expression_line.setFocus()
 
@@ -1625,12 +1633,29 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 if __name__ == "__main__":
 
+    OS_NAME, OS_ARCH = detect_system_architecture()
+
+    print()
+    starting_string = f"Starting '{APP_NAME}-{APP_VERSION}' "
+    starting_string += f"on OS: {OS_NAME} (architecture: {OS_ARCH})"
+    print(starting_string)
+
     welcome_string = f"Welcome to '{APP_NAME}-{APP_VERSION}'"
     parser = argparse.ArgumentParser(description=welcome_string)
+
+    # Add an argument to accept a debug level (0 for no debug, 1 for debug)
     parser.add_argument(
         "-d", "--debug", type=int, default=0,
-        help="Write debug information"
+        help="Write debug information (0 for no debug (default), 1 for debug)"
     )
+
+    # Add an argument to accept an initial expression for evaluation or plotting
+    help_text = "Set the initial expression within parentheses, "
+    help_text += "e.g. -e '(x^2+y^2)^0.5' or -e 'sin(x)'"
+    parser.add_argument(
+        "-e", "--expression", type=str, default="", help=help_text
+    )
+
     args = parser.parse_args()
 
     if args.debug == 0:
@@ -1665,11 +1690,11 @@ if __name__ == "__main__":
     app.setStyle('Fusion')
     app.setApplicationName(APP_NAME)
 
-    if OS_NAME == "Darwin":
+    if OS_NAME.lower() == "darwin":
         path_2_icon = APP_M_ICON
-    elif OS_NAME == "Windows":
+    elif OS_NAME.lower() == "windows":
         path_2_icon = APP_W_ICON
-    elif OS_NAME == "Linux":
+    elif OS_NAME.lower() == "linux":
         path_2_icon = APP_L_ICON
 
     try:
@@ -1677,7 +1702,11 @@ if __name__ == "__main__":
     except Exception:
         print("Cannot load application icon!")
 
-    win = MainWindow(path_2_icon)
+    if args.expression == "":
+        win = MainWindow(path_2_icon)
+    else:
+        win = MainWindow(path_2_icon, expression=args.expression)
+
     win.show()
     win.setFocus()
 

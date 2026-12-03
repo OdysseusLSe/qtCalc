@@ -14,6 +14,7 @@ This app simulates a calculator. It provides a few features like
 - calculation with binary and decimal numbers,
 - trigonometric operations (sin, cos, tan, sinh, ...),
 - logical iperations (OR, AND, XOR),
+- accepts initial expression at command line interface (CLI)
 - ...
 
 This program is free software: you can redistribute it and/or modify

@@ -1,4 +1,5 @@
 NumPy
 MatPlotLib
-platformdirs
+OSArch
+PlatformDirs
 PySide6
