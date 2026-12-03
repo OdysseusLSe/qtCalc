@@ -2,6 +2,57 @@
 
 Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python)
 
+## Introduction
+
+This app simulates a calculator. It provides a few features like
+
+- 2D plots of curves in a separate window (calculation with one unknknown
+  variable: x),
+- 3D plots of surfaces in a separate window (calculation with two unknknown
+  variables x, y),
+- history of expressions of the current session,
+- calculation with binary and decimal numbers,
+- trigonometric operations (sin, cos, tan, sinh, ...),
+- logical iperations (OR, AND, XOR),
+- ...
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the
+[Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0) as
+published.
+
+## "Main" window
+
+<!-- ![Main window](docs/main.png) -->
+<img src="docs/main.png" alt="Main window" style="width:45%; height:auto;">
+<!-- ![Main window](docs/main_2nd.png) -->
+<img src="docs/main_2nd.png" alt="2nd Main window" style="width:45%; height:auto;">
+
+## Plot windows
+
+<!-- ![Main window](docs/2D_plot.png) -->
+<img src="docs/2D_plot.png" alt="2D plot window" style="width:45%; height:auto;">
+<!-- ![Main window](docs/2D_plot.png) -->
+<img src="docs/3D_plot.png" alt="3D plot window" style="width:45%; height:auto;">
+
+The plot windows show curves (x) or surfaces (x and y) of expressions. You
+may choose color (curves and surfaces) and color schemes (surfaces).
+Additionally the calculated values may be exported in CSV format.
+
+### 2D plot window
+
+As soon as you have an expression with one unknown variable (x) and by
+pressing the "Plot" button or the "="-sign button the 2D plot window opens.
+You need to provide the parameters and steps for the calculation of the
+curve.
+
+### 3D plot window
+
+As soon as you have an expression with two unknown variables (x and z) and by
+pressing the "Plot" button or the "="-sign button the 3D plot window opens.
+You need to provide the parameters and steps for the calculation of the
+surface.
+
 ## Development recommendations
 
 The app is written in Python3 (**version 3.15** and newer) and PySide6 (6.2 and

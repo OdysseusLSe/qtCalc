@@ -44,19 +44,6 @@
       <item>
        <layout class="QHBoxLayout" name="toggle_hlayout">
         <item>
-         <spacer name="toggle_hspacer">
-          <property name="orientation">
-           <enum>Qt::Orientation::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>40</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
          <widget class="QPushButton" name="btn_2d">
           <property name="text">
            <string>PushButton</string>
@@ -76,6 +63,19 @@
            <string>PushButton</string>
           </property>
          </widget>
+        </item>
+        <item>
+         <spacer name="toggle_hspacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
         </item>
         <item>
          <widget class="QPushButton" name="btn_exit">

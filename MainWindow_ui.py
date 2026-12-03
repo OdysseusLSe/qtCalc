@@ -41,10 +41,6 @@ class Ui_MainWindow(object):
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.toggle_hlayout = QHBoxLayout()
         self.toggle_hlayout.setObjectName(u"toggle_hlayout")
-        self.toggle_hspacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-
-        self.toggle_hlayout.addItem(self.toggle_hspacer)
-
         self.btn_2d = QPushButton(self.centralwidget)
         self.btn_2d.setObjectName(u"btn_2d")
 
@@ -59,6 +55,10 @@ class Ui_MainWindow(object):
         self.btn_sound.setObjectName(u"btn_sound")
 
         self.toggle_hlayout.addWidget(self.btn_sound)
+
+        self.toggle_hspacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.toggle_hlayout.addItem(self.toggle_hspacer)
 
         self.btn_exit = QPushButton(self.centralwidget)
         self.btn_exit.setObjectName(u"btn_exit")

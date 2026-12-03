@@ -6,7 +6,7 @@
 from PySide6 import QtCore
 
 qt_resource_data = b"\
-\x00\x00\x0f\x08\
+\x00\x00\x16\xf4\
 <\
 h1>qtCalc</h1>\x0a<\
 p>Calculator wri\
@@ -14,394 +14,679 @@ tten with Python\
  3 and PySide 6 \
 (Qt GUI framewor\
 k for Python)</p\
->\x0a<h2>Developmen\
-t recommendation\
-s</h2>\x0a<p>The ap\
-p is written in \
-Python3 (<strong\
->version 3.15</s\
-trong> and newer\
-) and PySide6 (6\
-.2 and\x0anewer).</\
-p>\x0a<h3>Designer<\
-/h3>\x0a<p>All GUIs\
- were desgned by\
- Qt's Designer. \
-To provide a con\
-sistent applicat\
-ion\x0abuild I stro\
-ngly recommend t\
-o translate the \
-ui files to Pyth\
-on:</p>\x0a<p><code\
->pyside6-uic Mai\
-nWindow.ui -o Ma\
-inWindow_ui.py</\
-code></p>\x0a<p>and\
-</p>\x0a<p><code>py\
-side6-uic PlotWi\
-ndow.ui -o PlotW\
-indow_ui.py</cod\
-e></p>\x0a<h3>Resou\
-rces</h3>\x0a<p>To \
-iclude all neces\
-sary resources y\
-ou need the Qt r\
-esource system (\
-<code>.qrc</code\
->)\x0aprovided by P\
-ySide6 from Qt: \
-\x22pyside6-rcc\x22 (i\
-ncluded already \
-in the \x22pyside6\x22\
-\x0apackage):</p>\x0a<\
-p><code>pyside6-\
-rcc resources.qr\
-c -o resources_r\
-c.py</code></p>\x0a\
-<p>This file con\
-tains all \x22style\
-s\x22 as text and t\
-he images and so\
-unds as binary\x0ac\
-ode. On macOS I \
-used this comman\
-d to transform M\
-P3 files to WAV \
-files:</p>\x0a<p><c\
-ode>afconvert -f\
- WAVE -d LEI16 &\
-lt;input&gt;.mp3\
- &lt;output&gt;.\
-wav</code></p>\x0a<\
-h3>Build</h3>\x0a<p\
->To build a stan\
-dalone app you n\
-eed \x22pyinstaller\
-\x22. You have to i\
-nstall it first:\
-</p>\x0a<p><code>pi\
-p install pyinst\
-aller</code></p>\
-\x0a<p>In the next \
-step you have to\
- change in the d\
-irectory where \x22\
-main.py\x22 is and\x0a\
-execute the foll\
-owing line in a \
-terminal:</p>\x0a<p\
->macOS:\x5c\x0a<code>p\
-yinstaller --win\
-dowed --icon=ui/\
-icon.icns --name\
-=qtCalc main.py<\
-/code></p>\x0a<p>Wi\
-ndows 11:\x5c\x0a<code\
->pyinstaller --n\
-oconsole --onefi\
-le --icon=ui/Cal\
-culator.ico main\
-.py</code></p>\x0a<\
-h2>Download &amp\
-; Installation</\
-h2>\x0a<h3>macOS</h\
-3>\x0a<ul>\x0a<li><str\
-ong><a href=\x22htt\
-ps://github.com\x22\
->Direct download\
- (.dmg)</a></str\
-ong> <em>(Newest\
- version)</em></\
-li>\x0a<li>You may \
-find older versi\
-ons at the <a hr\
-ef=\x22https://gith\
-ub.com\x22>release \
-site</a>.</li>\x0a<\
-/ul>\x0a<h4>Install\
-ation</h4>\x0a<ol>\x0a\
-<li>Download the\
- DMG file and op\
-en it via double\
- click.</li>\x0a<li\
->Move the app to\
- your <strong>Ap\
-plications</stro\
-ng> folder (<cod\
-e>Applications</\
-code>).<blockquo\
-te>\x0a<p>[IMPORTAN\
-T]\x0a<strong>Initi\
-al Launch Notice\
-:</strong> Becau\
-se this applicat\
-ion is not signe\
-d via the\x0a  Mac \
-App Store, macOS\
- Gatekeeper may \
-block its initia\
-l execution. On \
-newer\x0a  versions\
- of macOS (Sequo\
-ia and later), r\
-ight-clicking to\
- bypass this\x0a  w\
-arning is no lon\
-ger supported.</\
-p>\x0a<p>Should the\
- application be \
-blocked:\x0a1. Dism\
-iss the warning \
-prompt.\x0a2. Navig\
-ate to <strong>S\
-ystem Settings &\
-gt; Privacy &amp\
-; Security</stro\
-ng>.\x0a3. Scroll d\
-own to the <stro\
-ng>Security</str\
-ong> section and\
- select <strong>\
-Open Anyway</str\
-ong>.</p>\x0a<p>Fol\
-lowing this init\
-ial authorizatio\
-n, the applicati\
-on will launch n\
-ormally\x0a  via do\
-uble-click.</p>\x0a\
-</blockquote>\x0a</\
-li>\x0a</ol>\x0a<h2>No\
-tes of thanks</h\
-2>\x0a<ul>\x0a<li><cod\
-e>ui/error.wav</\
-code>:\x0a  Sound E\
-ffect by\x0a  <a hr\
-ef=\x22https://pixa\
-bay.com/de/users\
-/audley_fergine-\
-32337609/?utm_so\
-urce=link-attrib\
-ution&amp;utm_me\
-dium=referral&am\
-p;utm_campaign=m\
-usic&amp;utm_con\
-tent=280037\x22>Han\
-ifi \xc5\x9eahin</a>\x0a \
- from\x0a  <a href=\
-\x22https://pixabay\
-.com/sound-effec\
-ts//?utm_source=\
-link-attribution\
-&amp;utm_medium=\
-referral&amp;utm\
-_campaign=music&\
-amp;utm_content=\
-280037\x22>Pixabay<\
-/a></li>\x0a<li><co\
-de>ui/btn_key.wa\
-v</code>:\x0a  Soun\
-d Effect by\x0a  <a\
- href=\x22https://p\
-ixabay.com/de/us\
-ers/vadim_makes_\
-sound-54823268/?\
-utm_source=link-\
-attribution&amp;\
-utm_medium=refer\
-ral&amp;utm_camp\
-aign=music&amp;u\
-tm_content=54787\
-3\x22>Vadim</a>\x0a  f\
-rom\x0a  <a href=\x22h\
-ttps://pixabay.c\
-om//?utm_source=\
-link-attribution\
-&amp;utm_medium=\
-referral&amp;utm\
-_campaign=music&\
-amp;utm_content=\
-547873\x22>Pixabay<\
-/a></li>\x0a<li><co\
-de>ui/toogle.wav\
-</code>:\x0a  Sound\
- Effect by\x0a  <a \
-href=\x22https://pi\
-xabay.com/de/use\
-rs/milanwulf-206\
-6474/?utm_source\
+>\x0a<h2>Introducti\
+on</h2>\x0a<p>This \
+app simulates a \
+calculator. It p\
+rovides a few fe\
+atures like</p>\x0a\
+<ul>\x0a<li>2D plot\
+s of curves in a\
+ separate window\
+ (calculation wi\
+th one unknknown\
+\x0a  variable: x),\
+</li>\x0a<li>3D plo\
+ts of surfaces i\
+n a separate win\
+dow (calculation\
+ with two unknkn\
+own\x0a  variables \
+x, y),</li>\x0a<li>\
+history of expre\
+ssions of the cu\
+rrent session,</\
+li>\x0a<li>calculat\
+ion with binary \
+and decimal numb\
+ers,</li>\x0a<li>tr\
+igonometric oper\
+ations (sin, cos\
+, tan, sinh, ...\
+),</li>\x0a<li>logi\
+cal iperations (\
+OR, AND, XOR),</\
+li>\x0a<li>...</li>\
+\x0a</ul>\x0a<p>This p\
+rogram is free s\
+oftware: you can\
+ redistribute it\
+ and/or modify\x0ai\
+t under the term\
+s of the\x0a<a href\
+=\x22http://www.apa\
+che.org/licenses\
+/LICENSE-2.0\x22>Ap\
+ache 2.0 license\
+</a> as\x0apublishe\
+d.</p>\x0a<h2>\x22Main\
+\x22 window</h2>\x0a<!\
+-- ![Main window\
+](docs/main.png)\
+ -->\x0a<p><img src\
+=\x22docs/main.png\x22\
+ alt=\x22Main windo\
+w\x22 style=\x22width:\
+45%; height:auto\
+;\x22></p>\x0a<!-- ![M\
+ain window](docs\
+/main_2nd.png) -\
+->\x0a<p><img src=\x22\
+docs/main_2nd.pn\
+g\x22 alt=\x222nd Main\
+ window\x22 style=\x22\
+width:45%; heigh\
+t:auto;\x22></p>\x0a<h\
+2>Plot windows</\
+h2>\x0a<!-- ![Main \
+window](docs/2D_\
+plot.png) -->\x0a<p\
+><img src=\x22docs/\
+2D_plot.png\x22 alt\
+=\x222D plot window\
+\x22 style=\x22width:4\
+5%; height:auto;\
+\x22></p>\x0a<!-- ![Ma\
+in window](docs/\
+2D_plot.png) -->\
+\x0a<p><img src=\x22do\
+cs/3D_plot.png\x22 \
+alt=\x223D plot win\
+dow\x22 style=\x22widt\
+h:45%; height:au\
+to;\x22></p>\x0a<p>The\
+ plot windows sh\
+ow curves (x) or\
+ surfaces (x and\
+ y) of expressio\
+ns. You\x0amay choo\
+se color (curves\
+ and surfaces) a\
+nd color schemes\
+ (surfaces).\x0aAdd\
+itionally the ca\
+lculated values \
+may be exported \
+in CSV format.</\
+p>\x0a<h3>2D plot w\
+indow</h3>\x0a<p>As\
+ soon as you hav\
+e an expression \
+with one unknown\
+ variable (x) an\
+d by\x0apressing th\
+e \x22Plot\x22 button \
+or the \x22=\x22-sign \
+button the 2D pl\
+ot window opens.\
+\x0aYou need to pro\
+vide the paramet\
+ers and steps fo\
+r the calculatio\
+n of the\x0acurve.<\
+/p>\x0a<h3>3D plot \
+window</h3>\x0a<p>A\
+s soon as you ha\
+ve an expression\
+ with two unknow\
+n variables (x a\
+nd z) and by\x0apre\
+ssing the \x22Plot\x22\
+ button or the \x22\
+=\x22-sign button t\
+he 3D plot windo\
+w opens.\x0aYou nee\
+d to provide the\
+ parameters and \
+steps for the ca\
+lculation of the\
+\x0asurface.</p>\x0a<h\
+2>Development re\
+commendations</h\
+2>\x0a<p>The app is\
+ written in Pyth\
+on3 (<strong>ver\
+sion 3.15</stron\
+g> and newer) an\
+d PySide6 (6.2 a\
+nd\x0anewer).</p>\x0a<\
+h3>Designer</h3>\
+\x0a<p>All GUIs wer\
+e desgned by Qt'\
+s Designer. To p\
+rovide a consist\
+ent application\x0a\
+build I strongly\
+ recommend to tr\
+anslate the ui f\
+iles to Python:<\
+/p>\x0a<p><code>pys\
+ide6-uic MainWin\
+dow.ui -o MainWi\
+ndow_ui.py</code\
+></p>\x0a<p>and</p>\
+\x0a<p><code>pyside\
+6-uic PlotWindow\
+.ui -o PlotWindo\
+w_ui.py</code></\
+p>\x0a<h3>Resources\
+</h3>\x0a<p>To iclu\
+de all necessary\
+ resources you n\
+eed the Qt resou\
+rce system (<cod\
+e>.qrc</code>)\x0ap\
+rovided by PySid\
+e6 from Qt: \x22pys\
+ide6-rcc\x22 (inclu\
+ded already in t\
+he \x22pyside6\x22\x0apac\
+kage):</p>\x0a<p><c\
+ode>pyside6-rcc \
+resources.qrc -o\
+ resources_rc.py\
+</code></p>\x0a<p>T\
+his file contain\
+s all \x22styles\x22 a\
+s text and the i\
+mages and sounds\
+ as binary\x0acode.\
+ On macOS I used\
+ this command to\
+ transform MP3 f\
+iles to WAV file\
+s:</p>\x0a<p><code>\
+afconvert -f WAV\
+E -d LEI16 &lt;i\
+nput&gt;.mp3 &lt\
+;output&gt;.wav<\
+/code></p>\x0a<h3>B\
+uild</h3>\x0a<p>To \
+build a standalo\
+ne app you need \
+\x22pyinstaller\x22. Y\
+ou have to insta\
+ll it first:</p>\
+\x0a<p><code>pip in\
+stall pyinstalle\
+r</code></p>\x0a<p>\
+In the next step\
+ you have to cha\
+nge in the direc\
+tory where \x22main\
+.py\x22 is and\x0aexec\
+ute the followin\
+g line in a term\
+inal:</p>\x0a<p>mac\
+OS:\x5c\x0a<code>pyins\
+taller --windowe\
+d --icon=ui/icon\
+.icns --name=qtC\
+alc main.py</cod\
+e></p>\x0a<p>Window\
+s 11:\x5c\x0a<code>pyi\
+nstaller --nocon\
+sole --onefile -\
+-icon=ui/Calcula\
+tor.ico main.py<\
+/code></p>\x0a<h2>D\
+ownload &amp; In\
+stallation</h2>\x0a\
+<h3>macOS</h3>\x0a<\
+ul>\x0a<li><strong>\
+<a href=\x22https:/\
+/github.com\x22>Dir\
+ect download (.d\
+mg)</a></strong>\
+ <em>(Newest ver\
+sion)</em></li>\x0a\
+<li>You may find\
+ older versions \
+at the <a href=\x22\
+https://github.c\
+om\x22>release site\
+</a>.</li>\x0a</ul>\
+\x0a<h4>Installatio\
+n</h4>\x0a<ol>\x0a<li>\
+Download the DMG\
+ file and open i\
+t via double cli\
+ck.</li>\x0a<li>Mov\
+e the app to you\
+r <strong>Applic\
+ations</strong> \
+folder (<code>Ap\
+plications</code\
+>).<blockquote>\x0a\
+<p>[IMPORTANT]\x0a<\
+strong>Initial L\
+aunch Notice:</s\
+trong> Because t\
+his application \
+is not signed vi\
+a the\x0a  Mac App \
+Store, macOS Gat\
+ekeeper may bloc\
+k its initial ex\
+ecution. On newe\
+r\x0a  versions of \
+macOS (Sequoia a\
+nd later), right\
+-clicking to byp\
+ass this\x0a  warni\
+ng is no longer \
+supported.</p>\x0a<\
+p>Should the app\
+lication be bloc\
+ked:\x0a1. Dismiss \
+the warning prom\
+pt.\x0a2. Navigate \
+to <strong>Syste\
+m Settings &gt; \
+Privacy &amp; Se\
+curity</strong>.\
+\x0a3. Scroll down \
+to the <strong>S\
+ecurity</strong>\
+ section and sel\
+ect <strong>Open\
+ Anyway</strong>\
+.</p>\x0a<p>Followi\
+ng this initial \
+authorization, t\
+he application w\
+ill launch norma\
+lly\x0a  via double\
+-click.</p>\x0a</bl\
+ockquote>\x0a</li>\x0a\
+</ol>\x0a<h2>Notes \
+of thanks</h2>\x0a<\
+ul>\x0a<li><code>ui\
+/error.wav</code\
+>:\x0a  Sound Effec\
+t by\x0a  <a href=\x22\
+https://pixabay.\
+com/de/users/aud\
+ley_fergine-3233\
+7609/?utm_source\
 =link-attributio\
 n&amp;utm_medium\
 =referral&amp;ut\
 m_campaign=music\
 &amp;utm_content\
-=166328\x22>Milan W\
-ulf</a>\x0a  from\x0a \
- <a href=\x22https:\
-//pixabay.com/so\
-und-effects//?ut\
-m_source=link-at\
-tribution&amp;ut\
-m_medium=referra\
-l&amp;utm_campai\
-gn=music&amp;utm\
-_content=166328\x22\
->Pixabay</a></li\
->\x0a</ul>\
-\x00\x00\x0c~\
+=280037\x22>Hanifi \
+\xc5\x9eahin</a>\x0a  fro\
+m\x0a  <a href=\x22htt\
+ps://pixabay.com\
+/sound-effects//\
+?utm_source=link\
+-attribution&amp\
+;utm_medium=refe\
+rral&amp;utm_cam\
+paign=music&amp;\
+utm_content=2800\
+37\x22>Pixabay</a><\
+/li>\x0a<li><code>u\
+i/btn_key.wav</c\
+ode>:\x0a  Sound Ef\
+fect by\x0a  <a hre\
+f=\x22https://pixab\
+ay.com/de/users/\
+vadim_makes_soun\
+d-54823268/?utm_\
+source=link-attr\
+ibution&amp;utm_\
+medium=referral&\
+amp;utm_campaign\
+=music&amp;utm_c\
+ontent=547873\x22>V\
+adim</a>\x0a  from\x0a\
+  <a href=\x22https\
+://pixabay.com//\
+?utm_source=link\
+-attribution&amp\
+;utm_medium=refe\
+rral&amp;utm_cam\
+paign=music&amp;\
+utm_content=5478\
+73\x22>Pixabay</a><\
+/li>\x0a<li><code>u\
+i/toogle.wav</co\
+de>:\x0a  Sound Eff\
+ect by\x0a  <a href\
+=\x22https://pixaba\
+y.com/de/users/m\
+ilanwulf-2066474\
+/?utm_source=lin\
+k-attribution&am\
+p;utm_medium=ref\
+erral&amp;utm_ca\
+mpaign=music&amp\
+;utm_content=166\
+328\x22>Milan Wulf<\
+/a>\x0a  from\x0a  <a \
+href=\x22https://pi\
+xabay.com/sound-\
+effects//?utm_so\
+urce=link-attrib\
+ution&amp;utm_me\
+dium=referral&am\
+p;utm_campaign=m\
+usic&amp;utm_con\
+tent=166328\x22>Pix\
+abay</a></li>\x0a</\
+ul>\
+\x00\x00\x13\xd5\
 #\
  qtCalc\x0a\x0aCalcula\
 tor written with\
  Python 3 and Py\
 Side 6 (Qt GUI f\
 ramework for Pyt\
-hon)\x0a\x0a## Develop\
-ment recommendat\
-ions\x0a\x0aThe app is\
- written in Pyth\
-on3 (**version 3\
-.15** and newer)\
- and PySide6 (6.\
-2 and\x0anewer).\x0a\x0a#\
-## Designer\x0a\x0aAll\
- GUIs were desgn\
-ed by Qt's Desig\
-ner. To provide \
-a consistent app\
-lication\x0abuild I\
- strongly recomm\
-end to translate\
- the ui files to\
- Python:\x0a\x0a`pysid\
-e6-uic MainWindo\
-w.ui -o MainWind\
-ow_ui.py`\x0a\x0aand\x0a\x0a\
-`pyside6-uic Plo\
-tWindow.ui -o Pl\
-otWindow_ui.py`\x0a\
-\x0a### Resources\x0a\x0a\
-To iclude all ne\
-cessary resource\
-s you need the Q\
-t resource syste\
-m (`.qrc`)\x0aprovi\
-ded by PySide6 f\
-rom Qt: \x22pyside6\
--rcc\x22 (included \
-already in the \x22\
-pyside6\x22\x0apackage\
-):\x0a\x0a`pyside6-rcc\
- resources.qrc -\
-o resources_rc.p\
-y`\x0a\x0aThis file co\
-ntains all \x22styl\
-es\x22 as text and \
-the images and s\
-ounds as binary\x0a\
-code. On macOS I\
- used this comma\
-nd to transform \
-MP3 files to WAV\
- files:\x0a\x0a`afconv\
-ert -f WAVE -d L\
-EI16 <input>.mp3\
- <output>.wav`\x0a\x0a\
-### Build\x0a\x0aTo bu\
-ild a standalone\
- app you need \x22p\
-yinstaller\x22. You\
- have to install\
- it first:\x0a\x0a`pip\
- install pyinsta\
-ller`\x0a\x0aIn the ne\
-xt step you have\
- to change in th\
-e directory wher\
-e \x22main.py\x22 is a\
-nd\x0aexecute the f\
-ollowing line in\
- a terminal:\x0a\x0ama\
-cOS:\x5c\x0a`pyinstall\
-er --windowed --\
-icon=ui/icon.icn\
-s --name=qtCalc \
-main.py`\x0a\x0aWindow\
-s 11:\x5c\x0a`pyinstal\
-ler --noconsole \
---onefile --icon\
-=ui/Calculator.i\
-co main.py`\x0a\x0a## \
-Download & Insta\
-llation\x0a\x0a### mac\
-OS\x0a\x0a* **[Direct \
-download (.dmg)]\
-(https://github.\
-com)** *(Newest \
-version)*\x0a* You \
-may find older v\
-ersions at the [\
-release site](ht\
-tps://github.com\
-).\x0a\x0a#### Install\
-ation\x0a\x0a1. Downlo\
-ad the DMG file \
-and open it via \
-double click.\x0a2.\
- Move the app to\
- your **Applicat\
-ions** folder (`\
-Applications`).\x0a\
-> [IMPORTANT]\x0a> \
-**Initial Launch\
- Notice:** Becau\
-se this applicat\
-ion is not signe\
-d via the\x0a  Mac \
-App Store, macOS\
- Gatekeeper may \
-block its initia\
-l execution. On \
-newer\x0a  versions\
- of macOS (Sequo\
-ia and later), r\
-ight-clicking to\
- bypass this\x0a  w\
-arning is no lon\
-ger supported.\x0a>\
-\x0a> Should the ap\
-plication be blo\
-cked:\x0a> 1. Dismi\
-ss the warning p\
-rompt.\x0a> 2. Navi\
-gate to **System\
- Settings > Priv\
-acy & Security**\
-.\x0a> 3. Scroll do\
-wn to the **Secu\
-rity** section a\
-nd select **Open\
- Anyway**.\x0a>\x0a> F\
-ollowing this in\
-itial authorizat\
-ion, the applica\
-tion will launch\
- normally\x0a  via \
-double-click.\x0a\x0a#\
-# Notes of thank\
-s\x0a\x0a- `ui/error.w\
-av`:\x0a  Sound Eff\
-ect by\x0a  [Hanifi\
- \xc5\x9eahin](https:/\
-/pixabay.com/de/\
-users/audley_fer\
-gine-32337609/?u\
+hon)\x0a\x0a## Introdu\
+ction\x0a\x0aThis app \
+simulates a calc\
+ulator. It provi\
+des a few featur\
+es like\x0a\x0a- 2D pl\
+ots of curves in\
+ a separate wind\
+ow (calculation \
+with one unknkno\
+wn\x0a  variable: x\
+),\x0a- 3D plots of\
+ surfaces in a s\
+eparate window (\
+calculation with\
+ two unknknown\x0a \
+ variables x, y)\
+,\x0a- history of e\
+xpressions of th\
+e current sessio\
+n,\x0a- calculation\
+ with binary and\
+ decimal numbers\
+,\x0a- trigonometri\
+c operations (si\
+n, cos, tan, sin\
+h, ...),\x0a- logic\
+al iperations (O\
+R, AND, XOR),\x0a- \
+...\x0a\x0aThis progra\
+m is free softwa\
+re: you can redi\
+stribute it and/\
+or modify\x0ait und\
+er the terms of \
+the\x0a[Apache 2.0 \
+license](http://\
+www.apache.org/l\
+icenses/LICENSE-\
+2.0) as\x0apublishe\
+d.\x0a\x0a## \x22Main\x22 wi\
+ndow\x0a\x0a<!-- ![Mai\
+n window](docs/m\
+ain.png) -->\x0a<im\
+g src=\x22docs/main\
+.png\x22 alt=\x22Main \
+window\x22 style=\x22w\
+idth:45%; height\
+:auto;\x22>\x0a<!-- ![\
+Main window](doc\
+s/main_2nd.png) \
+-->\x0a<img src=\x22do\
+cs/main_2nd.png\x22\
+ alt=\x222nd Main w\
+indow\x22 style=\x22wi\
+dth:45%; height:\
+auto;\x22>\x0a\x0a## Plot\
+ windows\x0a\x0a<!-- !\
+[Main window](do\
+cs/2D_plot.png) \
+-->\x0a<img src=\x22do\
+cs/2D_plot.png\x22 \
+alt=\x222D plot win\
+dow\x22 style=\x22widt\
+h:45%; height:au\
+to;\x22>\x0a<!-- ![Mai\
+n window](docs/2\
+D_plot.png) -->\x0a\
+<img src=\x22docs/3\
+D_plot.png\x22 alt=\
+\x223D plot window\x22\
+ style=\x22width:45\
+%; height:auto;\x22\
+>\x0a\x0aThe plot wind\
+ows show curves \
+(x) or surfaces \
+(x and y) of exp\
+ressions. You\x0ama\
+y choose color (\
+curves and surfa\
+ces) and color s\
+chemes (surfaces\
+).\x0aAdditionally \
+the calculated v\
+alues may be exp\
+orted in CSV for\
+mat.\x0a\x0a### 2D plo\
+t window\x0a\x0aAs soo\
+n as you have an\
+ expression with\
+ one unknown var\
+iable (x) and by\
+\x0apressing the \x22P\
+lot\x22 button or t\
+he \x22=\x22-sign butt\
+on the 2D plot w\
+indow opens.\x0aYou\
+ need to provide\
+ the parameters \
+and steps for th\
+e calculation of\
+ the\x0acurve.\x0a\x0a###\
+ 3D plot window\x0a\
+\x0aAs soon as you \
+have an expressi\
+on with two unkn\
+own variables (x\
+ and z) and by\x0ap\
+ressing the \x22Plo\
+t\x22 button or the\
+ \x22=\x22-sign button\
+ the 3D plot win\
+dow opens.\x0aYou n\
+eed to provide t\
+he parameters an\
+d steps for the \
+calculation of t\
+he\x0asurface.\x0a\x0a## \
+Development reco\
+mmendations\x0a\x0aThe\
+ app is written \
+in Python3 (**ve\
+rsion 3.15** and\
+ newer) and PySi\
+de6 (6.2 and\x0anew\
+er).\x0a\x0a### Design\
+er\x0a\x0aAll GUIs wer\
+e desgned by Qt'\
+s Designer. To p\
+rovide a consist\
+ent application\x0a\
+build I strongly\
+ recommend to tr\
+anslate the ui f\
+iles to Python:\x0a\
+\x0a`pyside6-uic Ma\
+inWindow.ui -o M\
+ainWindow_ui.py`\
+\x0a\x0aand\x0a\x0a`pyside6-\
+uic PlotWindow.u\
+i -o PlotWindow_\
+ui.py`\x0a\x0a### Reso\
+urces\x0a\x0aTo iclude\
+ all necessary r\
+esources you nee\
+d the Qt resourc\
+e system (`.qrc`\
+)\x0aprovided by Py\
+Side6 from Qt: \x22\
+pyside6-rcc\x22 (in\
+cluded already i\
+n the \x22pyside6\x22\x0a\
+package):\x0a\x0a`pysi\
+de6-rcc resource\
+s.qrc -o resourc\
+es_rc.py`\x0a\x0aThis \
+file contains al\
+l \x22styles\x22 as te\
+xt and the image\
+s and sounds as \
+binary\x0acode. On \
+macOS I used thi\
+s command to tra\
+nsform MP3 files\
+ to WAV files:\x0a\x0a\
+`afconvert -f WA\
+VE -d LEI16 <inp\
+ut>.mp3 <output>\
+.wav`\x0a\x0a### Build\
+\x0a\x0aTo build a sta\
+ndalone app you \
+need \x22pyinstalle\
+r\x22. You have to \
+install it first\
+:\x0a\x0a`pip install \
+pyinstaller`\x0a\x0aIn\
+ the next step y\
+ou have to chang\
+e in the directo\
+ry where \x22main.p\
+y\x22 is and\x0aexecut\
+e the following \
+line in a termin\
+al:\x0a\x0amacOS:\x5c\x0a`py\
+installer --wind\
+owed --icon=ui/i\
+con.icns --name=\
+qtCalc main.py`\x0a\
+\x0aWindows 11:\x5c\x0a`p\
+yinstaller --noc\
+onsole --onefile\
+ --icon=ui/Calcu\
+lator.ico main.p\
+y`\x0a\x0a## Download \
+& Installation\x0a\x0a\
+### macOS\x0a\x0a* **[\
+Direct download \
+(.dmg)](https://\
+github.com)** *(\
+Newest version)*\
+\x0a* You may find \
+older versions a\
+t the [release s\
+ite](https://git\
+hub.com).\x0a\x0a#### \
+Installation\x0a\x0a1.\
+ Download the DM\
+G file and open \
+it via double cl\
+ick.\x0a2. Move the\
+ app to your **A\
+pplications** fo\
+lder (`Applicati\
+ons`).\x0a> [IMPORT\
+ANT]\x0a> **Initial\
+ Launch Notice:*\
+* Because this a\
+pplication is no\
+t signed via the\
+\x0a  Mac App Store\
+, macOS Gatekeep\
+er may block its\
+ initial executi\
+on. On newer\x0a  v\
+ersions of macOS\
+ (Sequoia and la\
+ter), right-clic\
+king to bypass t\
+his\x0a  warning is\
+ no longer suppo\
+rted.\x0a>\x0a> Should\
+ the application\
+ be blocked:\x0a> 1\
+. Dismiss the wa\
+rning prompt.\x0a> \
+2. Navigate to *\
+*System Settings\
+ > Privacy & Sec\
+urity**.\x0a> 3. Sc\
+roll down to the\
+ **Security** se\
+ction and select\
+ **Open Anyway**\
+.\x0a>\x0a> Following \
+this initial aut\
+horization, the \
+application will\
+ launch normally\
+\x0a  via double-cl\
+ick.\x0a\x0a## Notes o\
+f thanks\x0a\x0a- `ui/\
+error.wav`:\x0a  So\
+und Effect by\x0a  \
+[Hanifi \xc5\x9eahin](\
+https://pixabay.\
+com/de/users/aud\
+ley_fergine-3233\
+7609/?utm_source\
+=link-attributio\
+n&utm_medium=ref\
+erral&utm_campai\
+gn=music&utm_con\
+tent=280037)\x0a  f\
+rom\x0a  [Pixabay](\
+https://pixabay.\
+com/sound-effect\
+s//?utm_source=l\
+ink-attribution&\
+utm_medium=refer\
+ral&utm_campaign\
+=music&utm_conte\
+nt=280037)\x0a- `ui\
+/btn_key.wav`:\x0a \
+ Sound Effect by\
+\x0a  [Vadim](https\
+://pixabay.com/d\
+e/users/vadim_ma\
+kes_sound-548232\
+68/?utm_source=l\
+ink-attribution&\
+utm_medium=refer\
+ral&utm_campaign\
+=music&utm_conte\
+nt=547873)\x0a  fro\
+m\x0a  [Pixabay](ht\
+tps://pixabay.co\
+m//?utm_source=l\
+ink-attribution&\
+utm_medium=refer\
+ral&utm_campaign\
+=music&utm_conte\
+nt=547873)\x0a- `ui\
+/toogle.wav`:\x0a  \
+Sound Effect by\x0a\
+  [Milan Wulf](h\
+ttps://pixabay.c\
+om/de/users/mila\
+nwulf-2066474/?u\
 tm_source=link-a\
 ttribution&utm_m\
 edium=referral&u\
 tm_campaign=musi\
-c&utm_content=28\
-0037)\x0a  from\x0a  [\
+c&utm_content=16\
+6328)\x0a  from\x0a  [\
 Pixabay](https:/\
 /pixabay.com/sou\
 nd-effects//?utm\
@@ -409,48 +694,8 @@ _source=link-att\
 ribution&utm_med\
 ium=referral&utm\
 _campaign=music&\
-utm_content=2800\
-37)\x0a- `ui/btn_ke\
-y.wav`:\x0a  Sound \
-Effect by\x0a  [Vad\
-im](https://pixa\
-bay.com/de/users\
-/vadim_makes_sou\
-nd-54823268/?utm\
-_source=link-att\
-ribution&utm_med\
-ium=referral&utm\
-_campaign=music&\
-utm_content=5478\
-73)\x0a  from\x0a  [Pi\
-xabay](https://p\
-ixabay.com//?utm\
-_source=link-att\
-ribution&utm_med\
-ium=referral&utm\
-_campaign=music&\
-utm_content=5478\
-73)\x0a- `ui/toogle\
-.wav`:\x0a  Sound E\
-ffect by\x0a  [Mila\
-n Wulf](https://\
-pixabay.com/de/u\
-sers/milanwulf-2\
-066474/?utm_sour\
-ce=link-attribut\
-ion&utm_medium=r\
-eferral&utm_camp\
-aign=music&utm_c\
-ontent=166328)\x0a \
- from\x0a  [Pixabay\
-](https://pixaba\
-y.com/sound-effe\
-cts//?utm_source\
-=link-attributio\
-n&utm_medium=ref\
-erral&utm_campai\
-gn=music&utm_con\
-tent=166328)\x0a\
+utm_content=1663\
+28)\x0a\
 \x00\x00\x94\x09\
 \x00\
 \x03\x16\x00x\xda\xec\xbdw|\x14U\xf7?>ek\
@@ -96893,38 +97138,38 @@ qt_resource_struct = b"\
 \x00\x00\x004\x00\x02\x00\x00\x00\x0f\x00\x00\x00\x04\
 \x00\x00\x00\x00\x00\x00\x00\x00\
 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\
-\x00\x00\x01\xa27\x03\x0b4\
-\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x01\x00\x00\x0f\x0c\
-\x00\x00\x01\xa26\xf7\x5c\x83\
-\x00\x00\x00>\x00\x01\x00\x00\x00\x01\x00\x00\x1b\x8e\
-\x00\x00\x01\xa26g{\xaa\
-\x00\x00\x00Z\x00\x00\x00\x00\x00\x01\x00\x00\xaf\x9b\
+\x00\x00\x01\xa2;\xe7\x0c\x18\
+\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x01\x00\x00\x16\xf8\
+\x00\x00\x01\xa2;\xcc\xd1\xa2\
+\x00\x00\x00>\x00\x01\x00\x00\x00\x01\x00\x00*\xd1\
+\x00\x00\x01\xa27#\xc4D\
+\x00\x00\x00Z\x00\x00\x00\x00\x00\x01\x00\x00\xbe\xde\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x01\x90\x00\x00\x00\x00\x00\x01\x00\x07\x15[\
-\x00\x00\x01\xa2\x0dA\x8c\x16\
-\x00\x00\x01r\x00\x00\x00\x00\x00\x01\x00\x04\xf0j\
+\x00\x00\x01\x90\x00\x00\x00\x00\x00\x01\x00\x07$\x9e\
+\x00\x00\x01\xa27#\xc4I\
+\x00\x00\x01r\x00\x00\x00\x00\x00\x01\x00\x04\xff\xad\
 \x00\x00\x01\xa1\xc0\xd6\x1a\x9e\
-\x00\x00\x00v\x00\x00\x00\x00\x00\x01\x00\x00\xb6W\
-\x00\x00\x01\xa26\x8cz\xe0\
-\x00\x00\x01\x04\x00\x00\x00\x00\x00\x01\x00\x03,8\
+\x00\x00\x00v\x00\x00\x00\x00\x00\x01\x00\x00\xc5\x9a\
+\x00\x00\x01\xa27#\xc4D\
+\x00\x00\x01\x04\x00\x00\x00\x00\x00\x01\x00\x03;{\
 \x00\x00\x01\xa1\xba\xe2\x1bb\
-\x00\x00\x01\xc2\x00\x00\x00\x00\x00\x01\x00\x17\x98\xec\
+\x00\x00\x01\xc2\x00\x00\x00\x00\x00\x01\x00\x17\xa8/\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x01B\x00\x00\x00\x00\x00\x01\x00\x03V\xa3\
+\x00\x00\x01B\x00\x00\x00\x00\x00\x01\x00\x03e\xe6\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x01*\x00\x00\x00\x00\x00\x01\x00\x03P1\
+\x00\x00\x01*\x00\x00\x00\x00\x00\x01\x00\x03_t\
 \x00\x00\x01\xa1\xf0\x00\x94%\
-\x00\x00\x00\xaa\x00\x00\x00\x00\x00\x01\x00\x02\xfbt\
+\x00\x00\x00\xaa\x00\x00\x00\x00\x00\x01\x00\x03\x0a\xb7\
 \x00\x00\x01\xa1\xf0\x00\x94&\
-\x00\x00\x00\x8e\x00\x00\x00\x00\x00\x01\x00\x02\xf4[\
+\x00\x00\x00\x8e\x00\x00\x00\x00\x00\x01\x00\x03\x03\x9e\
 \x00\x00\x01\xa1\xf0\x00\x94'\
-\x00\x00\x01\xa8\x00\x00\x00\x00\x00\x01\x00\x17\x92-\
+\x00\x00\x01\xa8\x00\x00\x00\x00\x00\x01\x00\x17\xa1p\
 \x00\x00\x01\xa1\xf0\x00\x94%\
-\x00\x00\x00\xc6\x00\x00\x00\x00\x00\x01\x00\x03\x02s\
+\x00\x00\x00\xc6\x00\x00\x00\x00\x00\x01\x00\x03\x11\xb6\
 \x00\x00\x01\xa1\xf0\x00\x94%\
-\x00\x00\x01X\x00\x00\x00\x00\x00\x01\x00\x03]f\
-\x00\x00\x01\xa26\xf6S\xd9\
-\x00\x00\x00\xde\x00\x00\x00\x00\x00\x01\x00\x03\x08=\
+\x00\x00\x01X\x00\x00\x00\x00\x00\x01\x00\x03l\xa9\
+\x00\x00\x01\xa27#\xc4V\
+\x00\x00\x00\xde\x00\x00\x00\x00\x00\x01\x00\x03\x17\x80\
 \x00\x00\x01\xa1\xba\xe2\x1ba\
 "
 

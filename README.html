@@ -1,5 +1,45 @@
 <h1>qtCalc</h1>
 <p>Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python)</p>
+<h2>Introduction</h2>
+<p>This app simulates a calculator. It provides a few features like</p>
+<ul>
+<li>2D plots of curves in a separate window (calculation with one unknknown
+  variable: x),</li>
+<li>3D plots of surfaces in a separate window (calculation with two unknknown
+  variables x, y),</li>
+<li>history of expressions of the current session,</li>
+<li>calculation with binary and decimal numbers,</li>
+<li>trigonometric operations (sin, cos, tan, sinh, ...),</li>
+<li>logical iperations (OR, AND, XOR),</li>
+<li>...</li>
+</ul>
+<p>This program is free software: you can redistribute it and/or modify
+it under the terms of the
+<a href="http://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a> as
+published.</p>
+<h2>"Main" window</h2>
+<!-- ![Main window](docs/main.png) -->
+<p><img src="docs/main.png" alt="Main window" style="width:45%; height:auto;"></p>
+<!-- ![Main window](docs/main_2nd.png) -->
+<p><img src="docs/main_2nd.png" alt="2nd Main window" style="width:45%; height:auto;"></p>
+<h2>Plot windows</h2>
+<!-- ![Main window](docs/2D_plot.png) -->
+<p><img src="docs/2D_plot.png" alt="2D plot window" style="width:45%; height:auto;"></p>
+<!-- ![Main window](docs/2D_plot.png) -->
+<p><img src="docs/3D_plot.png" alt="3D plot window" style="width:45%; height:auto;"></p>
+<p>The plot windows show curves (x) or surfaces (x and y) of expressions. You
+may choose color (curves and surfaces) and color schemes (surfaces).
+Additionally the calculated values may be exported in CSV format.</p>
+<h3>2D plot window</h3>
+<p>As soon as you have an expression with one unknown variable (x) and by
+pressing the "Plot" button or the "="-sign button the 2D plot window opens.
+You need to provide the parameters and steps for the calculation of the
+curve.</p>
+<h3>3D plot window</h3>
+<p>As soon as you have an expression with two unknown variables (x and z) and by
+pressing the "Plot" button or the "="-sign button the 3D plot window opens.
+You need to provide the parameters and steps for the calculation of the
+surface.</p>
 <h2>Development recommendations</h2>
 <p>The app is written in Python3 (<strong>version 3.15</strong> and newer) and PySide6 (6.2 and
 newer).</p>
