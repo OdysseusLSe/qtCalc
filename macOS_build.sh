@@ -59,4 +59,21 @@ python3 md2html.py
 echo "Compiling resources.qrc to resources_rc.py..."
 pyside6-rcc resources.qrc -o resources_rc.py
 
+# Build the application with PyInstaller
+
+echo "Building the application with PyInstaller..."
+pyinstaller --windowed --icon=ui/icon.icns --name=qtCalc main.py
+
+# Create a DMG file for macOS
+
+echo "Creating a DMG file for macOS..."
+cd dist
+rm -r dmg-content
+mkdir dmg-content
+cp -r qtCalc.app dmg-content
+ln -s /Applications dmg-content/Applications
+hdiutil create -volname "qtCalc" -srcfolder dmg-content -ov -format UDZO ./qtCalc.dmg
+# diskutil image create from --volumeName "qtCalc--format  UDZO ./qtCalc.dmg
+cd ..
+
 exit 0

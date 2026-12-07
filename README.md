@@ -4,7 +4,7 @@ Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python)
 
 ## Introduction
 
-This app simulates a calculator. It provides a few features like
+This app simulates a desktop calculator. It provides features like
 
 - 2D plots of curves in a separate window (calculation with one unknknown
   variable: x),
