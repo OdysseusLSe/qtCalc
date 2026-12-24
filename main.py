@@ -44,7 +44,6 @@ from PySide6.QtWidgets import (
 
 from MainWindow_ui import Ui_MainWindow
 
-
 from MiscHelpers import Percent
 from PlotWindow import PlotWindow
 from Logging import Logging
@@ -58,10 +57,10 @@ APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
 OS_NAME     = platform.system()
 
+
 #
 # -----------------------------------------------
 #
-
 
 class MainWindow(QMainWindow, Ui_MainWindow):
 

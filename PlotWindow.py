@@ -69,8 +69,8 @@ class PlotWindow(QMainWindow, Ui_PlotWindow):
             & ~Qt.WindowType.WindowCloseButtonHint
         )
 
-        self.expression       = expression
-        self.done             = False
+        self.expression = expression
+        self.done       = False
 
         self.curve   = curve
         self.surface = surface
