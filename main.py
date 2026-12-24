@@ -52,7 +52,7 @@ from Logging import Logging
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "1.116"
+APP_VERSION = "20261224.1"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -70,7 +70,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.setupUi(self)
         self.log = Logging("MainWindow")
 
-        self.setWindowTitle(f"{APP_NAME} {APP_VERSION}")
+        self.setWindowTitle(APP_NAME)
 
         self.log.write(f"--- {APP_NAME} {APP_VERSION} ---")
         self.log.entry(f"__init__('{path_2_icon}','{expression}')")
