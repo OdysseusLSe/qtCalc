@@ -1,0 +1,122 @@
+/* light_style.css */
+
+QCheckBox {
+    background-color: lightgrey;
+    color: black;
+}
+QCheckBox:focus {
+    border: 2px solid red;
+}
+
+QColorDialog { background-color: lightgrey; }
+QColorDialog QLabel { color: black; }
+QColorDialog QPushButton {
+    background-color: dimgrey;
+    color: white;
+}
+
+QComboBox {
+    background-color: dimgrey;
+    color: white;
+    padding-left: 10px;
+}
+QComboBox:focus {
+    border: 2px solid red;
+}
+QComboBox QAbstractItemView {
+    background-color: dimgrey;
+    color: white;
+    border: 1px solid black;
+    outline: 0;
+}
+QComboBox QAbstractItemView::item {
+    border: 2px solid transparent;
+    padding: 4px;
+}
+QComboBox QAbstractItemView::item:selected,
+QComboBox QAbstractItemView::item:hover {
+    background-color: lightgrey;
+    color: black;
+    border: 1px solid red;
+}
+
+QDialog {
+    background-color: lightgrey;
+    color: black;
+}
+
+QDoubleSpinBox {
+    background-color: dimgrey;
+    color: white;
+}
+QDoubleSpinBox:focus {
+    border: 2px solid red;
+}
+
+QLabel {
+    color: black;
+}
+
+QLineEdit {
+    background-color : lightgrey;
+    color: black;
+}
+QLineEdit:focus {
+    border: 2px solid red;
+}
+
+QListWidget {
+    background-color: lightgrey;
+    color: black;
+}
+
+QMainWindow {
+    background-color: lightgrey;
+    color: black;
+}
+
+QPushButton {
+    background-color: lightgrey;
+    color: black;
+}
+QPushButton:focus {
+    border: 2px solid red;
+}
+
+QSpinBox {
+    background-color: lightgrey;
+    color: black;
+}
+QSpinBox:focus {
+    border: 2px solid red;
+}
+
+QStatusBar {
+    background-color: lightgrey;
+    color: black;
+}
+
+QToolBar {
+    background-color: darkgrey;
+    border: none;
+}
+QToolBar::separator {
+    background-color: darkgrey;
+    width: 2px;
+    margin: 4px 2px;
+}
+QToolBar QToolButton {
+    background-color: whitesmoke;
+    color: black;
+    font-size: 25pt;
+    padding: 0px 5px;
+}
+QToolBar QToolButton:hover {
+    background-color: darkgrey;
+    color: white;
+}
+
+ReadmeDialog {
+    background-color: lightgrey;
+    color: black;
+}

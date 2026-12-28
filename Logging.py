@@ -18,37 +18,43 @@
 
 import logging as pylog
 
+
 #
 #  -----------------------------------------------
 #
-
 
 class Logging():
 
     def __init__(self, class_name):
         self.class_name     = class_name
-        self.output_string  = ""
         self.n              = 11  # minimum space
 
-    def build_output(self):
-        self.output_string = f"{self.class_name}: "
-
-    def entry(self, info):
+    def entry(self, info, debug=False):
+        if not debug:
+            return
         self.build_output()
-        pylog.debug(self.output_string.ljust(self.n) + "->-" + info)
+        pylog.debug(f"{self.class_name}: ".ljust(self.n) + "->-" + info)
 
-    def error(self, info):
+    def error(self, info, debug=False):
+        if not debug:
+            return
         self.build_output()
-        pylog.debug(self.output_string.ljust(self.n) + "-E-" + info)
+        pylog.debug(f"{self.class_name}: ".ljust(self.n) + "-E-" + info)
 
-    def exit(self, info):
+    def exit(self, info, debug=False):
+        if not debug:
+            return
         self.build_output()
-        pylog.debug(f"{self.output_string.ljust(self.n)}-<-{info}()")
+        pylog.debug(f"{f"{self.class_name}: ".ljust(self.n)}-<-{info}()")
 
-    def warning(self, info):
+    def warning(self, info, debug=False):
+        if not debug:
+            return
         self.build_output()
-        pylog.debug(self.output_string.ljust(self.n) + "-W-" + info)
+        pylog.debug(f"{self.class_name}: ".ljust(self.n) + "-W-" + info)
 
-    def write(self, info):
+    def write(self, info, debug=False):
+        if not debug:
+            return
         self.build_output()
-        pylog.debug(self.output_string.ljust(self.n) + "---" + info)
+        pylog.debug(f"{self.class_name}: ".ljust(self.n) + "---" + info)

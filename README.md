@@ -1,6 +1,7 @@
 # qtCalc
 
-Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python)
+Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python).
+The following text and images are based on qtCalc v20261227.1.
 
 ## Introduction
 
@@ -13,32 +14,38 @@ This app simulates a desktop calculator. It provides features like
 - history of expressions of the current session,
 - calculation with binary and decimal numbers,
 - trigonometric operations (sin, cos, tan, sinh, ...),
-- logical iperations (OR, AND, XOR),
+- logical operations (OR, AND, XOR),
+- bit-wise (shift) operations,
 - accepts initial expression at command line interface (CLI)
 - ...
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the
-[Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0) as
-published.
+This program is free software: you can redistribute it and/or modify it under
+the terms of the
+[Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0) as published.
 
 ## "Main" window
 
-<!-- ![Main window](docs/main.png) -->
-<img src="docs/main.png" alt="Main window" style="width:45%; height:auto;">
-<!-- ![Main window](docs/main_2nd.png) -->
-<img src="docs/main_2nd.png" alt="2nd Main window" style="width:45%; height:auto;">
+<!-- ![Main window (light/dark theme)](docs/main.png) -->
+<img src="docs/main.png" alt="Main window (light/dark theme)" style="width:95%; height:auto;">
+
+The main window is divided into the tool bar, the history list, the expression
+line, and the input buttons for your expression/formula. With the "2nd" button
+(see right most column of buttons) you can switch to additional buttons. Double
+click in the history list copies the appropriate item in the expression line.
+The memory buttons (see left most column of buttons) handle all the saves (M+
+button) of one session.
 
 ## Plot windows
 
-<!-- ![Main window](docs/2D_plot.png) -->
-<img src="docs/2D_plot.png" alt="2D plot window" style="width:45%; height:auto;">
-<!-- ![Main window](docs/2D_plot.png) -->
-<img src="docs/3D_plot.png" alt="3D plot window" style="width:45%; height:auto;">
+<!-- ![2D/3D plot window (light/dark theme)](docs/plots.png) --> <img src="docs/plots.png" alt="2D/3D plot windows (light/dark theme)" style="width:95%; height:auto;">
 
-The plot windows show curves (x) or surfaces (x and y) of expressions. You
-may choose color (curves and surfaces) and color schemes (surfaces).
-Additionally the calculated values may be exported in CSV format.
+The plot windows show curves (x) or surfaces (x and y) of expressions. They are
+available as soon as you provide an expression with at least one unknown
+variable ("x"). You may choose color (curves and surfaces) and color schemes
+(surfaces). Additionally the calculated values may be exported in CSV format.
+The plot windows are two: for two dimensional and three dimensional plots. They
+may be hide or shown by the toggle buttons in the tool bar (most up button row
+of the main window).
 
 ### 2D plot window
 
@@ -49,7 +56,7 @@ curve.
 
 ### 3D plot window
 
-As soon as you have an expression with two unknown variables (x and z) and by
+As soon as you have an expression with two unknown variables (x and y) and by
 pressing the "Plot" button or the "="-sign button the 3D plot window opens.
 You need to provide the parameters and steps for the calculation of the
 surface.

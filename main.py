@@ -31,15 +31,18 @@ from osarch import detect_system_architecture
 from platformdirs import user_log_path
 
 from PySide6 import QtWidgets
-from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QBrush, QColor, QIcon
+from PySide6.QtCore import QEvent, QFile, Qt, QTextStream, QUrl
+from PySide6.QtGui import QAction, QBrush, QColor, QIcon, QKeySequence
 from PySide6.QtMultimedia import QSoundEffect
 from PySide6.QtWidgets import (
+    QApplication,
     QLabel,
     QListWidgetItem,
     QMainWindow,
     QMessageBox,
-    QPushButton
+    QPushButton,
+    QSizePolicy,
+    QWidget
 )
 
 from MainWindow_ui import Ui_MainWindow
@@ -47,11 +50,12 @@ from MainWindow_ui import Ui_MainWindow
 from MiscHelpers import Percent
 from PlotWindow import PlotWindow
 from Logging import Logging
+from ReadmeDialog import ReadmeDialog
 
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "20261224.1"
+APP_VERSION = "20261227.1"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -74,9 +78,16 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.write(f"--- {APP_NAME} {APP_VERSION} ---")
         self.log.entry(f"__init__('{path_2_icon}','{expression}')")
 
+        # Defaults for color scheme / theme / ...
+        self.theme_userdefined = False
+        hints = app.styleHints()
+        hints.colorSchemeChanged.connect(self.theme_changed_by_os)
+        self.toggle_theme(True)
+
         self.status_lbl = QLabel("Ready")
         self.status_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_bar.addWidget(self.status_lbl, 1)
+        QApplication.instance().installEventFilter(self)
 
         try:
             self.setWindowIcon(QIcon(path_2_icon))
@@ -86,35 +97,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
-        self.btn_2d.setText("2D")
-        self.btn_2d.setStyleSheet(
-            "background-color: lightgrey;"
-            "color: black;"
-            "font-size: 25pt; padding: 0px 5px;"
-        )
-
-        self.btn_3d.setText("3D")
-        self.btn_3d.setStyleSheet(
-            "background-color: lightgrey;"
-            "color: black;"
-            "font-size: 25pt; padding: 0px 5px;"
-        )
-
-        self.sound_on_code  = "\U0001F508"
-        self.sound_off_code = "\U0001F507"
-        self.btn_sound.setText(self.sound_on_code)
-        self.btn_sound.setStyleSheet(
-            "background-color: lightgrey;"
-            "color: black;"
-            "font-size: 25pt; padding: 0px 5px;"
-        )
-
-        self.btn_exit.setText("⇥")
-        self.btn_exit.setStyleSheet(
-            "background-color: lightgrey;"
-            "color: black;"
-            "font-size: 25pt; padding: 0px 5px;"
-        )
+        self.define_actions()
 
         # Preload sounds for button clicks and pressed keys
         self.preload_sounds()
@@ -156,12 +139,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             padding: 3;
         """)
         self.btn_DEG.clicked.connect(self.toggle_deg_rad)
-
-        self.setStyleSheet("""
-            QMainWindow#MainWindow {
-                border-image: url(:/ui/aluminum.jpg) 0 0 0 0 stretch stretch;
-            }
-        """)
 
         # For 2D plots (see method 'plot_expression')
         self.curve = False
@@ -472,6 +449,79 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     # -----------------------------------------------
     #
 
+    def define_actions(self):
+        self.log.entry("define_actions()")
+
+        self.status_lbl.setText("Build toolbar")
+
+        self.toolbar.setFloatable(False)
+        self.toolbar.setMovable(False)
+
+        toggle_2d_window_action = QAction("2D", self)
+        toggle_2d_window_action.setShortcut(QKeySequence("Ctrl+Shift+2"))
+        toggle_2d_window_action.setToolTip("Show/Hide 2D window")
+        toggle_2d_window_action.setStatusTip("Show/Hide 2D window")
+        toggle_2d_window_action.triggered.connect(self.toggle_2d_window)
+        self.toolbar.addAction(toggle_2d_window_action)
+
+        self.toolbar.addSeparator()
+
+        toggle_3d_window_action = QAction("3D", self)
+        toggle_3d_window_action.setShortcut(QKeySequence("Ctrl+Shift+3"))
+        toggle_3d_window_action.setToolTip("Show/Hide 3D window")
+        toggle_3d_window_action.setStatusTip("Show/Hide 3D window")
+        toggle_3d_window_action.triggered.connect(self.toggle_3d_window)
+        self.toolbar.addAction(toggle_3d_window_action)
+
+        self.toolbar.addSeparator()
+
+        self.sound_on_code  = "\U0001F508"
+        self.sound_off_code = "\U0001F507"
+        self.toggle_sound_action = QAction(self.sound_on_code, self)
+        self.toggle_sound_action.setShortcut(QKeySequence("Ctrl+Shift+S"))
+        self.toggle_sound_action.setToolTip("Toggle sound")
+        self.toggle_sound_action.setStatusTip("Toggle sound")
+        self.toggle_sound_action.triggered.connect(self.toggle_sound_on_off)
+        self.toolbar.addAction(self.toggle_sound_action)
+
+        self.toolbar.addSeparator()
+
+        self.tt_action = QAction("🌗", self)
+        self.tt_action.setShortcut(QKeySequence("Ctrl+Shift+T"))
+        self.tt_action.setToolTip("Toggle theme")
+        self.tt_action.setStatusTip("Toggle theme")
+        self.tt_action.triggered.connect(self.toggle_theme)
+        self.toolbar.addAction(self.tt_action)
+
+        self.toolbar.addSeparator()
+
+        readme_action = QAction("📖", self)
+        readme_action.setShortcut(QKeySequence("Ctrl+Shift+R"))
+        readme_action.setToolTip("Show Readme")
+        readme_action.setStatusTip("Show Readme")
+        readme_action.triggered.connect(self.show_readme)
+        self.toolbar.addAction(readme_action)
+
+        spacer = QWidget()
+        spacer.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Preferred)
+        spacer.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.toolbar.addWidget(spacer)
+
+        exit_action = QAction("⇥", self)
+        exit_action.setShortcut(QKeySequence("Ctrl+Q"))
+        exit_action.setToolTip("Quit qtCalc")
+        exit_action.setStatusTip("Quit qtCalc")
+        exit_action.triggered.connect(self.exit)
+        self.toolbar.addAction(exit_action)
+
+        self.log.exit("define_actions")
+
+    #
+    # -----------------------------------------------
+    #
+
     def evaluate_curve(self, expression, x_start, x_end, x_steps):
         log_str = f"evaluate_curve('{expression}',"
         log_str += f"x_start={x_start},x_end={x_end},x_steps={x_steps})"
@@ -738,6 +788,21 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     # -----------------------------------------------
     #
 
+    def eventFilter(self, watched, event):
+        self.log.entry("eventFilter(watched, event)")
+
+        if event.type() == QEvent.Type.StatusTip:
+            self.status_lbl.setText(event.tip())
+            self.log.exit("eventFilter")
+            return True
+
+        self.log.exit("eventFilter")
+        return super().eventFilter(watched, event)
+
+    #
+    # -----------------------------------------------
+    #
+
     def exit(self):
         self.log.entry("exit()")
 
@@ -991,26 +1056,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.toggle_the_2nd()
             value = True
 
-        elif button_name == "btn_sound":
-            self.log.write("---> self.toggle_sound_on_off()")
-            self.toggle_sound_on_off()
-            value = True
-
-        elif button_name == "btn_exit":
-            self.log.write("---> self.exit()")
-            self.exit()
-            value = True
-
-        elif button_name == "btn_2d":
-            self.log.write("---> self.toggle_2d_window()")
-            self.toggle_2d_window()
-            value = True
-
-        elif button_name == "btn_3d":
-            self.log.write("---> self.toggle_3d_window()")
-            self.toggle_3d_window()
-            value = True
-
         else:
             value = False
 
@@ -1255,7 +1300,20 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.sound = True
 
-        self.log.exit("preload_sounds()")
+        self.log.exit("preload_sounds")
+
+    #
+    # -----------------------------------------------
+    #
+
+    def show_readme(self):
+        self.log.entry("show_readme()")
+
+        readme_file = QFile(":/README.html")
+        dialog = ReadmeDialog(readme_file, self)
+        dialog.exec()
+
+        self.log.exit("show_readme")
 
     #
     # -----------------------------------------------
@@ -1321,6 +1379,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.log.exit("shunting_yard")
         return output
+
+    #
+    # -----------------------------------------------
+    #
+
+    def theme_changed_by_os(self, scheme):
+        self.log.entry("theme_changed_by_os(scheme)")
+
+        self.toggle_theme(True)
+
+        self.log.exit("theme_changed_by_os")
 
     #
     # -----------------------------------------------
@@ -1431,14 +1500,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.error_sound.setVolume(0.0)
             self.btn_key_sound.setVolume(0.0)
             self.toggle_sound.setVolume(0.0)
-            self.btn_sound.setText(self.sound_off_code)
+            self.toggle_sound_action.setIconText(self.sound_off_code)
             self.sound = False
             self.log.write("Sound is OFF.")
         else:
             self.error_sound.setVolume(1.0)
             self.btn_key_sound.setVolume(1.0)
             self.toggle_sound.setVolume(1.0)
-            self.btn_sound.setText(self.sound_on_code)
+            self.toggle_sound_action.setIconText(self.sound_on_code)
             self.sound = True
             self.log.write("Sound is ON.")
 
@@ -1582,6 +1651,56 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.btn_XpowerY.setText(">>")
 
         self.log.exit("toggle_the_2nd")
+
+    #
+    # -----------------------------------------------
+    #
+
+    def toggle_theme(self, use_sytem_theme=False):
+        self.log.entry(f"toggle_theme({use_sytem_theme})")
+
+        # 🔲 🔳
+
+        if not use_sytem_theme:
+            self.theme_userdefined = True
+
+        if self.theme_userdefined and use_sytem_theme:
+            self.log.exit("toggle_theme")
+            return
+
+        if use_sytem_theme:
+            self.current_theme = app.styleHints().colorScheme()
+        else:
+            if self.current_theme == Qt.ColorScheme.Light:
+                self.current_theme = Qt.ColorScheme.Dark
+            else:
+                self.current_theme = Qt.ColorScheme.Light
+
+        if self.current_theme == Qt.ColorScheme.Light:
+
+            # Load stylesheet from a file
+            style_file = QFile(":/ui/light_style.css")
+            if style_file.open(QFile.ReadOnly | QFile.Text):
+                stream = QTextStream(style_file)
+                app.setStyleSheet(stream.readAll())
+            else:
+                self.log.warning(
+                    'WARNING: Stylesheet ":/ui/light_style.css" not found!'
+                )
+
+        else:
+
+            # Load stylesheet from a file
+            style_file = QFile(":/ui/dark_style.css")
+            if style_file.open(QFile.ReadOnly | QFile.Text):
+                stream = QTextStream(style_file)
+                app.setStyleSheet(stream.readAll())
+            else:
+                self.log.warning(
+                    'WARNING: Stylesheet ":/ui/dark_style.css" not found!'
+                )
+
+        self.log.exit("toggle_theme")
 
     #
     # -----------------------------------------------

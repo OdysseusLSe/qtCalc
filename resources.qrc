@@ -13,6 +13,8 @@
     <!-- Documentation -->
     <file>README.md</file>
     <file>README.html</file>
+    <file>docs/main.png</file>
+    <file>docs/plots.png</file>
 
     <!-- Icons -->
     <file>ui/delete_black.png</file>
@@ -25,6 +27,7 @@
     <file>ui/toggle.wav</file>
 
     <!-- Styles -->
-    <file>ui/aluminum.jpg</file>
+    <file>ui/dark_style.css</file>
+    <file>ui/light_style.css</file>
 </qresource>
 </RCC>

@@ -15,10 +15,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QComboBox, QGridLayout, QHBoxLayout,
-    QLayout, QLineEdit, QListWidget, QListWidgetItem,
-    QMainWindow, QMenuBar, QPushButton, QSizePolicy,
-    QSpacerItem, QStatusBar, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QComboBox, QGridLayout, QLayout,
+    QLineEdit, QListWidget, QListWidgetItem, QMainWindow,
+    QMenuBar, QPushButton, QSizePolicy, QSpacerItem,
+    QStatusBar, QToolBar, QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -32,42 +32,13 @@ class Ui_MainWindow(object):
         font.setWeight(QFont.DemiBold)
         MainWindow.setFont(font)
         MainWindow.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        MainWindow.setStyleSheet(u"background-color : rgb(169, 169, 169);")
+        MainWindow.setStyleSheet(u"")
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.verticalLayout_2 = QVBoxLayout(self.centralwidget)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.verticalLayout = QVBoxLayout()
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.toggle_hlayout = QHBoxLayout()
-        self.toggle_hlayout.setObjectName(u"toggle_hlayout")
-        self.btn_2d = QPushButton(self.centralwidget)
-        self.btn_2d.setObjectName(u"btn_2d")
-
-        self.toggle_hlayout.addWidget(self.btn_2d)
-
-        self.btn_3d = QPushButton(self.centralwidget)
-        self.btn_3d.setObjectName(u"btn_3d")
-
-        self.toggle_hlayout.addWidget(self.btn_3d)
-
-        self.btn_sound = QPushButton(self.centralwidget)
-        self.btn_sound.setObjectName(u"btn_sound")
-
-        self.toggle_hlayout.addWidget(self.btn_sound)
-
-        self.toggle_hspacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-
-        self.toggle_hlayout.addItem(self.toggle_hspacer)
-
-        self.btn_exit = QPushButton(self.centralwidget)
-        self.btn_exit.setObjectName(u"btn_exit")
-
-        self.toggle_hlayout.addWidget(self.btn_exit)
-
-
-        self.verticalLayout.addLayout(self.toggle_hlayout)
-
         self.history_list = QListWidget(self.centralwidget)
         self.history_list.setObjectName(u"history_list")
         font1 = QFont()
@@ -76,9 +47,7 @@ class Ui_MainWindow(object):
         font1.setWeight(QFont.DemiBold)
         self.history_list.setFont(font1)
         self.history_list.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.history_list.setStyleSheet(u"background-color: rgb(214, 214, 214);\n"
-"color: rgb(94, 94, 94);\n"
-"border: 3px solid;")
+        self.history_list.setStyleSheet(u"border: 3px solid;")
         self.history_list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.history_list.setAlternatingRowColors(True)
         self.history_list.setTextElideMode(Qt.TextElideMode.ElideNone)
@@ -94,9 +63,7 @@ class Ui_MainWindow(object):
         font2.setWeight(QFont.ExtraBold)
         self.expression_line.setFont(font2)
         self.expression_line.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.expression_line.setStyleSheet(u"background-color : rgb(214, 214, 214);\n"
-"color: black;\n"
-"border: 3px solid;")
+        self.expression_line.setStyleSheet(u"border: 3px solid;")
         self.expression_line.setReadOnly(False)
 
         self.verticalLayout.addWidget(self.expression_line)
@@ -767,19 +734,28 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.addLayout(self.gridLayout_3)
 
-        self.verticalLayout.setStretch(2, 1)
-        self.verticalLayout.setStretch(3, 3)
+        self.verticalLayout.setStretch(1, 1)
+        self.verticalLayout.setStretch(2, 3)
 
         self.verticalLayout_2.addLayout(self.verticalLayout)
 
         MainWindow.setCentralWidget(self.centralwidget)
-        self.menu_bar = QMenuBar(MainWindow)
-        self.menu_bar.setObjectName(u"menu_bar")
-        self.menu_bar.setGeometry(QRect(0, 0, 750, 30))
-        MainWindow.setMenuBar(self.menu_bar)
         self.status_bar = QStatusBar(MainWindow)
         self.status_bar.setObjectName(u"status_bar")
         MainWindow.setStatusBar(self.status_bar)
+        self.menu_bar = QMenuBar(MainWindow)
+        self.menu_bar.setObjectName(u"menu_bar")
+        MainWindow.setMenuBar(self.menu_bar)
+        self.toolbar = QToolBar(MainWindow)
+        self.toolbar.setObjectName(u"toolbar")
+        font10 = QFont()
+        font10.setFamilies([u"Courier New"])
+        font10.setPointSize(25)
+        font10.setWeight(QFont.DemiBold)
+        self.toolbar.setFont(font10)
+        self.toolbar.setMovable(False)
+        self.toolbar.setFloatable(False)
+        MainWindow.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.toolbar)
         QWidget.setTabOrder(self.btn_Mplus, self.btn_MR)
         QWidget.setTabOrder(self.btn_MR, self.btn_MC)
         QWidget.setTabOrder(self.btn_MC, self.btn_min)
@@ -815,10 +791,6 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
-        self.btn_2d.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
-        self.btn_3d.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
-        self.btn_sound.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
-        self.btn_exit.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
         self.btn_comma.setText(QCoreApplication.translate("MainWindow", u",", None))
         self.btn_sqrt.setText(QCoreApplication.translate("MainWindow", u"\u221a", None))
         self.btn_cos.setText(QCoreApplication.translate("MainWindow", u"cos", None))
@@ -874,5 +846,6 @@ class Ui_MainWindow(object):
         self.btn_bracket_right.setText(QCoreApplication.translate("MainWindow", u")", None))
         self.btn_cube.setText(QCoreApplication.translate("MainWindow", u"x\u00b3", None))
         self.btn_RAD.setText(QCoreApplication.translate("MainWindow", u"RAD", None))
+        self.toolbar.setWindowTitle(QCoreApplication.translate("MainWindow", u"toolbar", None))
     # retranslateUi
 

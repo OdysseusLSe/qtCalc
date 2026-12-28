@@ -1,111 +1,489 @@
-<h1>qtCalc</h1>
-<p>Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python)</p>
-<h2>Introduction</h2>
-<p>This app simulates a calculator. It provides a few features like</p>
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="qtcalc">qtCalc</h1>
+<p>Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python).
+The following text and images are based on qtCalc v20261227.1.</p>
+<h2 id="introduction">Introduction</h2>
+<p>This app simulates a desktop calculator. It provides features like</p>
 <ul>
 <li>2D plots of curves in a separate window (calculation with one unknknown
-  variable: x),</li>
+variable: x),</li>
 <li>3D plots of surfaces in a separate window (calculation with two unknknown
-  variables x, y),</li>
+variables x, y),</li>
 <li>history of expressions of the current session,</li>
 <li>calculation with binary and decimal numbers,</li>
 <li>trigonometric operations (sin, cos, tan, sinh, ...),</li>
-<li>logical iperations (OR, AND, XOR),</li>
+<li>logical operations (OR, AND, XOR),</li>
+<li>bit-wise (shift) operations,</li>
 <li>accepts initial expression at command line interface (CLI)</li>
 <li>...</li>
 </ul>
-<p>This program is free software: you can redistribute it and/or modify
-it under the terms of the
-<a href="http://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a> as
-published.</p>
-<h2>"Main" window</h2>
-<!-- ![Main window](docs/main.png) -->
-<p><img src="docs/main.png" alt="Main window" style="width:45%; height:auto;"></p>
-<!-- ![Main window](docs/main_2nd.png) -->
-<p><img src="docs/main_2nd.png" alt="2nd Main window" style="width:45%; height:auto;"></p>
-<h2>Plot windows</h2>
-<!-- ![Main window](docs/2D_plot.png) -->
-<p><img src="docs/2D_plot.png" alt="2D plot window" style="width:45%; height:auto;"></p>
-<!-- ![Main window](docs/2D_plot.png) -->
-<p><img src="docs/3D_plot.png" alt="3D plot window" style="width:45%; height:auto;"></p>
-<p>The plot windows show curves (x) or surfaces (x and y) of expressions. You
-may choose color (curves and surfaces) and color schemes (surfaces).
-Additionally the calculated values may be exported in CSV format.</p>
-<h3>2D plot window</h3>
+<p>This program is free software: you can redistribute it and/or modify it under
+the terms of the
+<a href="http://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a> as published.</p>
+<h2 id="main-window">&quot;Main&quot; window</h2>
+<!-- ![Main window (light/dark theme)](docs/main.png) -->
+<img src="docs/main.png" alt="Main window (light/dark theme)" style="width:95%; height:auto;">
+<p>The main window is divided into the tool bar, the history list, the expression
+line, and the input buttons for your expression/formula. With the &quot;2nd&quot; button
+(see right most column of buttons) you can switch to additional buttons. Double
+click in the history list copies the appropriate item in the expression line.
+The memory buttons (see left most column of buttons) handle all the saves (M+
+button) of one session.</p>
+<h2 id="plot-windows">Plot windows</h2>
+<!-- ![2D/3D plot window (light/dark theme)](docs/plots.png) --> <img src="docs/plots.png" alt="2D/3D plot windows (light/dark theme)" style="width:95%; height:auto;">
+<p>The plot windows show curves (x) or surfaces (x and y) of expressions. They are
+available as soon as you provide an expression with at least one unknown
+variable (&quot;x&quot;). You may choose color (curves and surfaces) and color schemes
+(surfaces). Additionally the calculated values may be exported in CSV format.
+The plot windows are two: for two dimensional and three dimensional plots. They
+may be hide or shown by the toggle buttons in the tool bar (most up button row
+of the main window).</p>
+<h3 id="2d-plot-window">2D plot window</h3>
 <p>As soon as you have an expression with one unknown variable (x) and by
-pressing the "Plot" button or the "="-sign button the 2D plot window opens.
+pressing the &quot;Plot&quot; button or the &quot;=&quot;-sign button the 2D plot window opens.
 You need to provide the parameters and steps for the calculation of the
 curve.</p>
-<h3>3D plot window</h3>
-<p>As soon as you have an expression with two unknown variables (x and z) and by
-pressing the "Plot" button or the "="-sign button the 3D plot window opens.
+<h3 id="3d-plot-window">3D plot window</h3>
+<p>As soon as you have an expression with two unknown variables (x and y) and by
+pressing the &quot;Plot&quot; button or the &quot;=&quot;-sign button the 3D plot window opens.
 You need to provide the parameters and steps for the calculation of the
 surface.</p>
-<h2>Development recommendations</h2>
+<h2 id="development-recommendations">Development recommendations</h2>
 <p>The app is written in Python3 (<strong>version 3.15</strong> and newer) and PySide6 (6.2 and
 newer).</p>
-<h3>Designer</h3>
+<h3 id="designer">Designer</h3>
 <p>All GUIs were desgned by Qt's Designer. To provide a consistent application
 build I strongly recommend to translate the ui files to Python:</p>
 <p><code>pyside6-uic MainWindow.ui -o MainWindow_ui.py</code></p>
 <p>and</p>
 <p><code>pyside6-uic PlotWindow.ui -o PlotWindow_ui.py</code></p>
-<h3>Resources</h3>
+<h3 id="resources">Resources</h3>
 <p>To iclude all necessary resources you need the Qt resource system (<code>.qrc</code>)
-provided by PySide6 from Qt: "pyside6-rcc" (included already in the "pyside6"
+provided by PySide6 from Qt: &quot;pyside6-rcc&quot; (included already in the &quot;pyside6&quot;
 package):</p>
 <p><code>pyside6-rcc resources.qrc -o resources_rc.py</code></p>
-<p>This file contains all "styles" as text and the images and sounds as binary
+<p>This file contains all &quot;styles&quot; as text and the images and sounds as binary
 code. On macOS I used this command to transform MP3 files to WAV files:</p>
 <p><code>afconvert -f WAVE -d LEI16 &lt;input&gt;.mp3 &lt;output&gt;.wav</code></p>
-<h3>Build</h3>
-<p>To build a standalone app you need "pyinstaller". You have to install it first:</p>
+<h3 id="build">Build</h3>
+<p>To build a standalone app you need &quot;pyinstaller&quot;. You have to install it first:</p>
 <p><code>pip install pyinstaller</code></p>
-<p>In the next step you have to change in the directory where "main.py" is and
+<p>In the next step you have to change in the directory where &quot;main.py&quot; is and
 execute the following line in a terminal:</p>
-<p>macOS:\
+<p>macOS:<br>
 <code>pyinstaller --windowed --icon=ui/icon.icns --name=qtCalc main.py</code></p>
-<p>Windows 11:\
+<p>Windows 11:<br>
 <code>pyinstaller --noconsole --onefile --icon=ui/Calculator.ico main.py</code></p>
-<h2>Download &amp; Installation</h2>
-<h3>macOS</h3>
+<h2 id="download--installation">Download &amp; Installation</h2>
+<h3 id="macos">macOS</h3>
 <ul>
 <li><strong><a href="https://github.com">Direct download (.dmg)</a></strong> <em>(Newest version)</em></li>
 <li>You may find older versions at the <a href="https://github.com">release site</a>.</li>
 </ul>
-<h4>Installation</h4>
+<h4 id="installation">Installation</h4>
 <ol>
 <li>Download the DMG file and open it via double click.</li>
-<li>Move the app to your <strong>Applications</strong> folder (<code>Applications</code>).<blockquote>
+<li>Move the app to your <strong>Applications</strong> folder (<code>Applications</code>).</li>
+</ol>
+<blockquote>
 <p>[IMPORTANT]
 <strong>Initial Launch Notice:</strong> Because this application is not signed via the
-  Mac App Store, macOS Gatekeeper may block its initial execution. On newer
-  versions of macOS (Sequoia and later), right-clicking to bypass this
-  warning is no longer supported.</p>
-<p>Should the application be blocked:
-1. Dismiss the warning prompt.
-2. Navigate to <strong>System Settings &gt; Privacy &amp; Security</strong>.
-3. Scroll down to the <strong>Security</strong> section and select <strong>Open Anyway</strong>.</p>
-<p>Following this initial authorization, the application will launch normally
-  via double-click.</p>
-</blockquote>
-</li>
+Mac App Store, macOS Gatekeeper may block its initial execution. On newer
+versions of macOS (Sequoia and later), right-clicking to bypass this
+warning is no longer supported.</p>
+<p>Should the application be blocked:</p>
+<ol>
+<li>Dismiss the warning prompt.</li>
+<li>Navigate to <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
+<li>Scroll down to the <strong>Security</strong> section and select <strong>Open Anyway</strong>.</li>
 </ol>
-<h2>Notes of thanks</h2>
+<p>Following this initial authorization, the application will launch normally
+via double-click.</p>
+</blockquote>
+<h2 id="notes-of-thanks">Notes of thanks</h2>
 <ul>
 <li><code>ui/error.wav</code>:
-  Sound Effect by
-  <a href="https://pixabay.com/de/users/audley_fergine-32337609/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=280037">Hanifi Şahin</a>
-  from
-  <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=280037">Pixabay</a></li>
+Sound Effect by
+<a href="https://pixabay.com/de/users/audley_fergine-32337609/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=280037">Hanifi Şahin</a>
+from
+<a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=280037">Pixabay</a></li>
 <li><code>ui/btn_key.wav</code>:
-  Sound Effect by
-  <a href="https://pixabay.com/de/users/vadim_makes_sound-54823268/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=547873">Vadim</a>
-  from
-  <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=547873">Pixabay</a></li>
+Sound Effect by
+<a href="https://pixabay.com/de/users/vadim_makes_sound-54823268/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=547873">Vadim</a>
+from
+<a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=547873">Pixabay</a></li>
 <li><code>ui/toogle.wav</code>:
-  Sound Effect by
-  <a href="https://pixabay.com/de/users/milanwulf-2066474/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=166328">Milan Wulf</a>
-  from
-  <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=166328">Pixabay</a></li>
+Sound Effect by
+<a href="https://pixabay.com/de/users/milanwulf-2066474/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=166328">Milan Wulf</a>
+from
+<a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=166328">Pixabay</a></li>
 </ul>
+
+</body>
+</html>
