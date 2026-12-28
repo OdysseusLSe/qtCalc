@@ -23,4 +23,4 @@ jobs:
         with:
           name: qtCalc-windows
           path: dist/
-
+          if-no-files-found: error
