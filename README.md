@@ -1,7 +1,7 @@
 # qtCalc
 
 Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python).
-The following text and images are based on qtCalc v20261227.1.
+The following text and images are based on qtCalc v20261230.2.
 
 ## Introduction
 

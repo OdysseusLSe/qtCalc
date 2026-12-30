@@ -64,7 +64,7 @@ from ReadmeDialog import ReadmeDialog
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "v20261230.1"
+APP_VERSION = "v20261230.2"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -1360,10 +1360,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.history_list.setFont(mono)
 
             if mono_font_id != -1:
-                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+15))
+                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+12))
             else:
                 mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-                mono.setPointSize(app.font().pointSize()+10)
+                mono.setPointSize(app.font().pointSize()+12)
                 mono.setWeight(QFont.Weight.DemiBold)
                 self.expression_line.setFont(mono)
 
@@ -1376,12 +1376,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
             for button in all_buttons:
                 if button != self.btn_RAD and button != self.btn_DEG:
-                    button.setFont(make_font(size_delta=6))
+                    button.setFont(make_font(size_delta=5))
 
             for action in self.toolbar.actions():
                 tool_button = self.toolbar.widgetForAction(action)
                 if isinstance(tool_button, QToolButton):
-                    tool_button.setFont(make_font(size_delta=7))
+                    tool_button.setFont(make_font(size_delta=5))
 
             mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
             mono.setPointSize(app.font().pointSize()+2)
@@ -1389,10 +1389,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.history_list.setFont(mono)
 
             if mono_font_id != -1:
-                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+11))
+                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+8))
             else:
                 mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-                mono.setPointSize(app.font().pointSize()+10)
+                mono.setPointSize(app.font().pointSize()+8)
                 mono.setWeight(QFont.Weight.DemiBold)
                 self.expression_line.setFont(mono)
 
