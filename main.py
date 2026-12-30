@@ -32,7 +32,15 @@ from platformdirs import user_log_path
 
 from PySide6 import QtWidgets
 from PySide6.QtCore import QEvent, QFile, Qt, QTextStream, QUrl
-from PySide6.QtGui import QAction, QBrush, QColor, QIcon, QKeySequence
+from PySide6.QtGui import (
+    QAction,
+    QBrush,
+    QColor,
+    QFont,
+    QFontDatabase,
+    QIcon,
+    QKeySequence
+)
 from PySide6.QtMultimedia import QSoundEffect
 from PySide6.QtWidgets import (
     QApplication,
@@ -42,6 +50,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSizePolicy,
+    QToolButton,
     QWidget
 )
 
@@ -55,11 +64,22 @@ from ReadmeDialog import ReadmeDialog
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "20261228.1c"
+APP_VERSION = "v20261230.1"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
 OS_NAME     = platform.system()
+
+
+#
+# -----------------------------------------------
+#
+
+def make_font(size_delta: int = 0, weight: QFont.Weight = QFont.Weight.Normal) -> QFont:
+    font = QFont(QApplication.font())
+    font.setPointSize(font.pointSize() + size_delta)
+    font.setWeight(weight)
+    return font
 
 
 #
@@ -111,6 +131,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.advanced_operator()
         self.button_mapping()
 
+        self.set_font_for_widgets()
+
         self.history_list.model().rowsInserted.connect(
             self.history_list.scrollToBottom
         )
@@ -139,6 +161,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             padding: 3;
         """)
         self.btn_DEG.clicked.connect(self.toggle_deg_rad)
+
+        self.expression_line.setStyleSheet("""
+            background-color: darkgreen;
+            color: lightgreen;
+            border: 3px solid;
+        """)
 
         # For 2D plots (see method 'plot_expression')
         self.curve = False
@@ -1306,6 +1334,111 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     # -----------------------------------------------
     #
 
+    def set_font_for_widgets(self):
+        self.log.entry("set_font_for_widgets()")
+
+        mono_font_id = QFontDatabase.addApplicationFont(":/ui/BPdotsBold.otf")
+        if mono_font_id != -1:
+            mono_font = QFontDatabase.applicationFontFamilies(mono_font_id)[0]
+
+        all_buttons = self.findChildren(QPushButton)
+
+        if OS_NAME.lower() == "darwin":
+
+            for button in all_buttons:
+                if button != self.btn_RAD and button != self.btn_DEG:
+                    button.setFont(make_font(size_delta=8))
+
+            for action in self.toolbar.actions():
+                tool_button = self.toolbar.widgetForAction(action)
+                if isinstance(tool_button, QToolButton):
+                    tool_button.setFont(make_font(size_delta=7))
+
+            mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            mono.setPointSize(app.font().pointSize()+2)
+            mono.setWeight(QFont.Weight.Normal)
+            self.history_list.setFont(mono)
+
+            if mono_font_id != -1:
+                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+15))
+            else:
+                mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+                mono.setPointSize(app.font().pointSize()+10)
+                mono.setWeight(QFont.Weight.DemiBold)
+                self.expression_line.setFont(mono)
+
+            mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            mono.setPointSize(app.font().pointSize()+4)
+            mono.setWeight(QFont.Weight.Normal)
+            self.memory_list.setFont(mono)
+
+        elif OS_NAME.lower() == "windows":
+
+            for button in all_buttons:
+                if button != self.btn_RAD and button != self.btn_DEG:
+                    button.setFont(make_font(size_delta=6))
+
+            for action in self.toolbar.actions():
+                tool_button = self.toolbar.widgetForAction(action)
+                if isinstance(tool_button, QToolButton):
+                    tool_button.setFont(make_font(size_delta=7))
+
+            mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            mono.setPointSize(app.font().pointSize()+2)
+            mono.setWeight(QFont.Weight.Bold)
+            self.history_list.setFont(mono)
+
+            if mono_font_id != -1:
+                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+11))
+            else:
+                mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+                mono.setPointSize(app.font().pointSize()+10)
+                mono.setWeight(QFont.Weight.DemiBold)
+                self.expression_line.setFont(mono)
+
+            mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            mono.setPointSize(app.font().pointSize()+3)
+            mono.setWeight(QFont.Weight.DemiBold)
+            self.memory_list.setFont(mono)
+
+        else:
+            # OS_NAME.lower() == "linux"
+
+            for button in all_buttons:
+                if button != self.btn_RAD and button != self.btn_DEG:
+                    button.setFont(make_font(size_delta=8))
+
+            for action in self.toolbar.actions():
+                tool_button = self.toolbar.widgetForAction(action)
+                if isinstance(tool_button, QToolButton):
+                    tool_button.setFont(make_font(size_delta=7))
+
+            mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            mono.setPointSize(app.font().pointSize()+2)
+            mono.setWeight(QFont.Weight.Normal)
+            self.history_list.setFont(mono)
+
+            if mono_font_id != -1:
+                self.expression_line.setFont(QFont(mono_font, app.font().pointSize()+15))
+            else:
+                mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+                mono.setPointSize(app.font().pointSize()+10)
+                mono.setWeight(QFont.Weight.DemiBold)
+                self.expression_line.setFont(mono)
+
+            mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            mono.setPointSize(app.font().pointSize()+4)
+            mono.setWeight(QFont.Weight.Normal)
+            self.memory_list.setFont(mono)
+
+        self.toolbar.adjustSize()
+
+        self.log.exit("set_font_for_widgets")
+
+    #
+    # -----------------------------------------------
+    #
+
     def show_readme(self):
         self.log.entry("show_readme()")
 
@@ -1754,7 +1887,7 @@ if __name__ == "__main__":
     OS_NAME, OS_ARCH = detect_system_architecture()
 
     print()
-    starting_string = f"Starting '{APP_NAME}-{APP_VERSION}' "
+    starting_string = f"Starting '{APP_NAME} {APP_VERSION}' "
     starting_string += f"on OS: {OS_NAME} (architecture: {OS_ARCH})"
     print(starting_string)
 
@@ -1808,12 +1941,24 @@ if __name__ == "__main__":
     app.setStyle('Fusion')
     app.setApplicationName(APP_NAME)
 
+    font = QFontDatabase.systemFont(QFontDatabase.SystemFont.GeneralFont)
     if OS_NAME.lower() == "darwin":
+        font.setPointSize(13)
         path_2_icon = APP_M_ICON
     elif OS_NAME.lower() == "windows":
+        families = set(QFontDatabase.families())
+        if "Segoe UI Variable Text" in families:
+            font.setFamilies(["Segoe UI Variable Text", "Segoe UI"])
+        else:
+            font.setFamilies(["Segoe UI"])
+        font.setPointSize(10)
         path_2_icon = APP_W_ICON
-    elif OS_NAME.lower() == "linux":
+    else:
+        # OS_NAME.lower() == "linux"
+        font.setPointSize(10)
         path_2_icon = APP_L_ICON
+
+    app.setFont(font)
 
     try:
         app.setWindowIcon(QIcon(path_2_icon))

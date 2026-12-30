@@ -108,8 +108,6 @@ QToolBar::separator {
 QToolBar QToolButton {
     background-color: lightgrey;
     color: black;
-    font-size: 25pt;
-    padding: 0px 5px;
 }
 QToolBar QToolButton:hover {
     background-color: darkgrey;

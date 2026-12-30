@@ -29,8 +29,9 @@ np.set_printoptions(precision=16)
 from pathlib import Path
 
 from PySide6.QtCore import QLocale, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QDoubleValidator, QIcon
+from PySide6.QtGui import QColor, QDoubleValidator, QFont, QIcon
 from PySide6.QtWidgets import (
+    QApplication,
     QColorDialog,
     QComboBox,
     QFileDialog,
@@ -44,6 +45,17 @@ from PySide6.QtWidgets import (
 from MiscHelpers import CustomToolbar, MplCanvas
 from PlotWindow_ui import Ui_PlotWindow
 from Logging import Logging
+
+
+#
+# -----------------------------------------------
+#
+
+def make_font(size_delta: int = 0, weight: QFont.Weight = QFont.Weight.Normal) -> QFont:
+    font = QFont(QApplication.font())
+    font.setPointSize(font.pointSize() + size_delta)
+    font.setWeight(weight)
+    return font
 
 
 #
@@ -666,6 +678,22 @@ class PlotWindow(QMainWindow, Ui_PlotWindow):
             self.color_dialog.setText("Select color")
 
         self.log.exit("select_line_color")
+
+    #
+    # -----------------------------------------------
+    #
+
+    def set_font_for_widgets(self):
+        self.log.entry("set_font_for_widgets()")
+
+        all_buttons = self.findChildren(QPushButton)
+        for button in all_buttons:
+            if button != self.btn_RAD and button != self.btn_DEG:
+                button.setFont(
+                    make_font(size_delta=8)
+                )
+
+        self.log.exit("set_font_for_widgets")
 
     #
     # -----------------------------------------------

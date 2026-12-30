@@ -93,10 +93,6 @@ class Ui_PlotWindow(object):
         sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.clear_btn.sizePolicy().hasHeightForWidth())
         self.clear_btn.setSizePolicy(sizePolicy1)
-        font = QFont()
-        font.setPointSize(20)
-        font.setWeight(QFont.DemiBold)
-        self.clear_btn.setFont(font)
         self.clear_btn.setStyleSheet(u"")
 
         self.gridLayout_2.addWidget(self.clear_btn, 2, 6, 1, 1)
@@ -120,7 +116,6 @@ class Ui_PlotWindow(object):
         self.start_btn.setObjectName(u"start_btn")
         sizePolicy1.setHeightForWidth(self.start_btn.sizePolicy().hasHeightForWidth())
         self.start_btn.setSizePolicy(sizePolicy1)
-        self.start_btn.setFont(font)
         self.start_btn.setStyleSheet(u"")
 
         self.gridLayout_2.addWidget(self.start_btn, 0, 6, 1, 1)
@@ -146,7 +141,6 @@ class Ui_PlotWindow(object):
         self.export_btn.setObjectName(u"export_btn")
         sizePolicy1.setHeightForWidth(self.export_btn.sizePolicy().hasHeightForWidth())
         self.export_btn.setSizePolicy(sizePolicy1)
-        self.export_btn.setFont(font)
 
         self.gridLayout_2.addWidget(self.export_btn, 1, 6, 1, 1)
 
@@ -174,9 +168,9 @@ class Ui_PlotWindow(object):
 
         self.line = QFrame(self.centralwidget)
         self.line.setObjectName(u"line")
-        font1 = QFont()
-        font1.setBold(False)
-        self.line.setFont(font1)
+        font = QFont()
+        font.setBold(False)
+        self.line.setFont(font)
         self.line.setFrameShadow(QFrame.Shadow.Plain)
         self.line.setLineWidth(3)
         self.line.setFrameShape(QFrame.Shape.HLine)

@@ -16,6 +16,9 @@
     <file>docs/main.png</file>
     <file>docs/plots.png</file>
 
+    <!-- Fonts -->
+    <file>ui/BPdotsBold.otf</file>
+
     <!-- Icons -->
     <file>ui/delete_black.png</file>
     <file>ui/delete_white.png</file>

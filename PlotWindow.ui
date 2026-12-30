@@ -104,12 +104,6 @@
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
-          <property name="font">
-           <font>
-            <pointsize>20</pointsize>
-            <fontweight>DemiBold</fontweight>
-           </font>
-          </property>
           <property name="styleSheet">
            <string notr="true"/>
           </property>
@@ -152,12 +146,6 @@
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>20</pointsize>
-            <fontweight>DemiBold</fontweight>
-           </font>
           </property>
           <property name="styleSheet">
            <string notr="true"/>
@@ -207,12 +195,6 @@
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>20</pointsize>
-            <fontweight>DemiBold</fontweight>
-           </font>
           </property>
           <property name="text">
            <string>Export</string>

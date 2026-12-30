@@ -27,10 +27,6 @@ class Ui_MainWindow(object):
         MainWindow.resize(750, 510)
         MainWindow.setMinimumSize(QSize(750, 510))
         MainWindow.setMaximumSize(QSize(750, 510))
-        font = QFont()
-        font.setFamilies([u"Courier New"])
-        font.setWeight(QFont.DemiBold)
-        MainWindow.setFont(font)
         MainWindow.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         MainWindow.setStyleSheet(u"")
         self.centralwidget = QWidget(MainWindow)
@@ -41,11 +37,6 @@ class Ui_MainWindow(object):
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.history_list = QListWidget(self.centralwidget)
         self.history_list.setObjectName(u"history_list")
-        font1 = QFont()
-        font1.setFamilies([u"Courier New"])
-        font1.setPointSize(15)
-        font1.setWeight(QFont.DemiBold)
-        self.history_list.setFont(font1)
         self.history_list.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.history_list.setStyleSheet(u"border: 3px solid;")
         self.history_list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
@@ -57,13 +48,8 @@ class Ui_MainWindow(object):
 
         self.expression_line = QLineEdit(self.centralwidget)
         self.expression_line.setObjectName(u"expression_line")
-        font2 = QFont()
-        font2.setFamilies([u"Courier New"])
-        font2.setPointSize(25)
-        font2.setWeight(QFont.ExtraBold)
-        self.expression_line.setFont(font2)
         self.expression_line.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.expression_line.setStyleSheet(u"border: 3px solid;")
+        self.expression_line.setStyleSheet(u"")
         self.expression_line.setReadOnly(False)
 
         self.verticalLayout.addWidget(self.expression_line)
@@ -81,10 +67,9 @@ class Ui_MainWindow(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.btn_comma.sizePolicy().hasHeightForWidth())
         self.btn_comma.setSizePolicy(sizePolicy)
-        font3 = QFont()
-        font3.setPointSize(25)
-        font3.setWeight(QFont.ExtraBold)
-        self.btn_comma.setFont(font3)
+        font = QFont()
+        font.setWeight(QFont.ExtraBold)
+        self.btn_comma.setFont(font)
         self.btn_comma.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_comma.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -98,11 +83,6 @@ class Ui_MainWindow(object):
         sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.memory_list.sizePolicy().hasHeightForWidth())
         self.memory_list.setSizePolicy(sizePolicy1)
-        font4 = QFont()
-        font4.setFamilies([u"Courier New"])
-        font4.setPointSize(17)
-        font4.setWeight(QFont.DemiBold)
-        self.memory_list.setFont(font4)
         self.memory_list.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.memory_list.setStyleSheet(u"background-color: rgb(214, 214, 214);\n"
 "color: rgb(94, 94, 94);")
@@ -114,10 +94,9 @@ class Ui_MainWindow(object):
         self.btn_sqrt.setObjectName(u"btn_sqrt")
         sizePolicy.setHeightForWidth(self.btn_sqrt.sizePolicy().hasHeightForWidth())
         self.btn_sqrt.setSizePolicy(sizePolicy)
-        font5 = QFont()
-        font5.setPointSize(20)
-        font5.setBold(True)
-        self.btn_sqrt.setFont(font5)
+        font1 = QFont()
+        font1.setBold(True)
+        self.btn_sqrt.setFont(font1)
         self.btn_sqrt.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_sqrt.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -128,7 +107,7 @@ class Ui_MainWindow(object):
         self.btn_cos.setObjectName(u"btn_cos")
         sizePolicy.setHeightForWidth(self.btn_cos.sizePolicy().hasHeightForWidth())
         self.btn_cos.setSizePolicy(sizePolicy)
-        self.btn_cos.setFont(font5)
+        self.btn_cos.setFont(font1)
         self.btn_cos.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_cos.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -139,10 +118,7 @@ class Ui_MainWindow(object):
         self.btn_2nd.setObjectName(u"btn_2nd")
         sizePolicy1.setHeightForWidth(self.btn_2nd.sizePolicy().hasHeightForWidth())
         self.btn_2nd.setSizePolicy(sizePolicy1)
-        font6 = QFont()
-        font6.setPointSize(25)
-        font6.setBold(True)
-        self.btn_2nd.setFont(font6)
+        self.btn_2nd.setFont(font1)
         self.btn_2nd.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_2nd.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -153,7 +129,7 @@ class Ui_MainWindow(object):
         self.btn_0.setObjectName(u"btn_0")
         sizePolicy.setHeightForWidth(self.btn_0.sizePolicy().hasHeightForWidth())
         self.btn_0.setSizePolicy(sizePolicy)
-        self.btn_0.setFont(font3)
+        self.btn_0.setFont(font)
         self.btn_0.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_0.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -164,7 +140,7 @@ class Ui_MainWindow(object):
         self.btn_clear.setObjectName(u"btn_clear")
         sizePolicy.setHeightForWidth(self.btn_clear.sizePolicy().hasHeightForWidth())
         self.btn_clear.setSizePolicy(sizePolicy)
-        self.btn_clear.setFont(font3)
+        self.btn_clear.setFont(font)
         self.btn_clear.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_clear.setStyleSheet(u"background-color: salmon;\n"
 "color: black;")
@@ -175,10 +151,9 @@ class Ui_MainWindow(object):
         self.btn_MC.setObjectName(u"btn_MC")
         sizePolicy.setHeightForWidth(self.btn_MC.sizePolicy().hasHeightForWidth())
         self.btn_MC.setSizePolicy(sizePolicy)
-        font7 = QFont()
-        font7.setPointSize(25)
-        font7.setWeight(QFont.DemiBold)
-        self.btn_MC.setFont(font7)
+        font2 = QFont()
+        font2.setWeight(QFont.DemiBold)
+        self.btn_MC.setFont(font2)
         self.btn_MC.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_MC.setStyleSheet(u"background-color: blue;\n"
 "color: white;")
@@ -189,7 +164,7 @@ class Ui_MainWindow(object):
         self.btn_MR.setObjectName(u"btn_MR")
         sizePolicy.setHeightForWidth(self.btn_MR.sizePolicy().hasHeightForWidth())
         self.btn_MR.setSizePolicy(sizePolicy)
-        self.btn_MR.setFont(font7)
+        self.btn_MR.setFont(font2)
         self.btn_MR.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_MR.setStyleSheet(u"background-color: blue;\n"
 "color: white;")
@@ -200,7 +175,7 @@ class Ui_MainWindow(object):
         self.btn_Mplus.setObjectName(u"btn_Mplus")
         sizePolicy.setHeightForWidth(self.btn_Mplus.sizePolicy().hasHeightForWidth())
         self.btn_Mplus.setSizePolicy(sizePolicy)
-        self.btn_Mplus.setFont(font7)
+        self.btn_Mplus.setFont(font2)
         self.btn_Mplus.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_Mplus.setStyleSheet(u"background-color: blue;\n"
 "color: white;")
@@ -211,7 +186,7 @@ class Ui_MainWindow(object):
         self.btn_bracket_left.setObjectName(u"btn_bracket_left")
         sizePolicy.setHeightForWidth(self.btn_bracket_left.sizePolicy().hasHeightForWidth())
         self.btn_bracket_left.setSizePolicy(sizePolicy)
-        self.btn_bracket_left.setFont(font3)
+        self.btn_bracket_left.setFont(font)
         self.btn_bracket_left.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_bracket_left.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -222,7 +197,7 @@ class Ui_MainWindow(object):
         self.btn_mod.setObjectName(u"btn_mod")
         sizePolicy.setHeightForWidth(self.btn_mod.sizePolicy().hasHeightForWidth())
         self.btn_mod.setSizePolicy(sizePolicy)
-        self.btn_mod.setFont(font5)
+        self.btn_mod.setFont(font1)
         self.btn_mod.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_mod.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -233,7 +208,7 @@ class Ui_MainWindow(object):
         self.btn_abs.setObjectName(u"btn_abs")
         sizePolicy.setHeightForWidth(self.btn_abs.sizePolicy().hasHeightForWidth())
         self.btn_abs.setSizePolicy(sizePolicy)
-        self.btn_abs.setFont(font5)
+        self.btn_abs.setFont(font1)
         self.btn_abs.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_abs.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -244,7 +219,7 @@ class Ui_MainWindow(object):
         self.btn_multiply.setObjectName(u"btn_multiply")
         sizePolicy.setHeightForWidth(self.btn_multiply.sizePolicy().hasHeightForWidth())
         self.btn_multiply.setSizePolicy(sizePolicy)
-        self.btn_multiply.setFont(font6)
+        self.btn_multiply.setFont(font1)
         self.btn_multiply.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_multiply.setStyleSheet(u"background-color: orange;\n"
 "color: black;")
@@ -255,7 +230,7 @@ class Ui_MainWindow(object):
         self.btn_plus.setObjectName(u"btn_plus")
         sizePolicy.setHeightForWidth(self.btn_plus.sizePolicy().hasHeightForWidth())
         self.btn_plus.setSizePolicy(sizePolicy)
-        self.btn_plus.setFont(font3)
+        self.btn_plus.setFont(font)
         self.btn_plus.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_plus.setStyleSheet(u"background-color: orange;\n"
 "color: black;")
@@ -266,7 +241,7 @@ class Ui_MainWindow(object):
         self.btn_x.setObjectName(u"btn_x")
         sizePolicy1.setHeightForWidth(self.btn_x.sizePolicy().hasHeightForWidth())
         self.btn_x.setSizePolicy(sizePolicy1)
-        self.btn_x.setFont(font7)
+        self.btn_x.setFont(font2)
         self.btn_x.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_x.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -277,7 +252,7 @@ class Ui_MainWindow(object):
         self.btn_ln.setObjectName(u"btn_ln")
         sizePolicy.setHeightForWidth(self.btn_ln.sizePolicy().hasHeightForWidth())
         self.btn_ln.setSizePolicy(sizePolicy)
-        self.btn_ln.setFont(font5)
+        self.btn_ln.setFont(font1)
         self.btn_ln.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_ln.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -288,7 +263,7 @@ class Ui_MainWindow(object):
         self.btn_2.setObjectName(u"btn_2")
         sizePolicy.setHeightForWidth(self.btn_2.sizePolicy().hasHeightForWidth())
         self.btn_2.setSizePolicy(sizePolicy)
-        self.btn_2.setFont(font3)
+        self.btn_2.setFont(font)
         self.btn_2.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_2.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -299,7 +274,7 @@ class Ui_MainWindow(object):
         self.btn_tanh.setObjectName(u"btn_tanh")
         sizePolicy.setHeightForWidth(self.btn_tanh.sizePolicy().hasHeightForWidth())
         self.btn_tanh.setSizePolicy(sizePolicy)
-        self.btn_tanh.setFont(font5)
+        self.btn_tanh.setFont(font1)
         self.btn_tanh.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_tanh.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -310,7 +285,7 @@ class Ui_MainWindow(object):
         self.btn_sin.setObjectName(u"btn_sin")
         sizePolicy.setHeightForWidth(self.btn_sin.sizePolicy().hasHeightForWidth())
         self.btn_sin.setSizePolicy(sizePolicy)
-        self.btn_sin.setFont(font5)
+        self.btn_sin.setFont(font1)
         self.btn_sin.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_sin.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -319,10 +294,7 @@ class Ui_MainWindow(object):
 
         self.btn_DEG = QPushButton(self.centralwidget)
         self.btn_DEG.setObjectName(u"btn_DEG")
-        font8 = QFont()
-        font8.setPointSize(18)
-        font8.setWeight(QFont.DemiBold)
-        self.btn_DEG.setFont(font8)
+        self.btn_DEG.setFont(font2)
         self.btn_DEG.setStyleSheet(u"background-color: lightgrey;\n"
 "color: green;\n"
 "border: 1px;")
@@ -333,7 +305,7 @@ class Ui_MainWindow(object):
         self.btn_left.setObjectName(u"btn_left")
         sizePolicy.setHeightForWidth(self.btn_left.sizePolicy().hasHeightForWidth())
         self.btn_left.setSizePolicy(sizePolicy)
-        self.btn_left.setFont(font3)
+        self.btn_left.setFont(font)
         self.btn_left.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_left.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -344,7 +316,7 @@ class Ui_MainWindow(object):
         self.btn_min.setObjectName(u"btn_min")
         sizePolicy.setHeightForWidth(self.btn_min.sizePolicy().hasHeightForWidth())
         self.btn_min.setSizePolicy(sizePolicy)
-        self.btn_min.setFont(font5)
+        self.btn_min.setFont(font1)
         self.btn_min.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_min.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -355,7 +327,7 @@ class Ui_MainWindow(object):
         self.btn_right.setObjectName(u"btn_right")
         sizePolicy.setHeightForWidth(self.btn_right.sizePolicy().hasHeightForWidth())
         self.btn_right.setSizePolicy(sizePolicy)
-        self.btn_right.setFont(font3)
+        self.btn_right.setFont(font)
         self.btn_right.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_right.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -366,7 +338,7 @@ class Ui_MainWindow(object):
         self.btn_pi.setObjectName(u"btn_pi")
         sizePolicy.setHeightForWidth(self.btn_pi.sizePolicy().hasHeightForWidth())
         self.btn_pi.setSizePolicy(sizePolicy)
-        self.btn_pi.setFont(font5)
+        self.btn_pi.setFont(font1)
         self.btn_pi.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_pi.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -377,7 +349,7 @@ class Ui_MainWindow(object):
         self.btn_8.setObjectName(u"btn_8")
         sizePolicy.setHeightForWidth(self.btn_8.sizePolicy().hasHeightForWidth())
         self.btn_8.setSizePolicy(sizePolicy)
-        self.btn_8.setFont(font3)
+        self.btn_8.setFont(font)
         self.btn_8.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_8.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -388,7 +360,7 @@ class Ui_MainWindow(object):
         self.btn_sinh.setObjectName(u"btn_sinh")
         sizePolicy.setHeightForWidth(self.btn_sinh.sizePolicy().hasHeightForWidth())
         self.btn_sinh.setSizePolicy(sizePolicy)
-        self.btn_sinh.setFont(font5)
+        self.btn_sinh.setFont(font1)
         self.btn_sinh.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_sinh.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -399,7 +371,7 @@ class Ui_MainWindow(object):
         self.btn_del.setObjectName(u"btn_del")
         sizePolicy1.setHeightForWidth(self.btn_del.sizePolicy().hasHeightForWidth())
         self.btn_del.setSizePolicy(sizePolicy1)
-        self.btn_del.setFont(font3)
+        self.btn_del.setFont(font)
         self.btn_del.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_del.setStyleSheet(u"background-color : salmon;\n"
 "color : black;")
@@ -410,7 +382,7 @@ class Ui_MainWindow(object):
         self.btn_tan.setObjectName(u"btn_tan")
         sizePolicy.setHeightForWidth(self.btn_tan.sizePolicy().hasHeightForWidth())
         self.btn_tan.setSizePolicy(sizePolicy)
-        self.btn_tan.setFont(font5)
+        self.btn_tan.setFont(font1)
         self.btn_tan.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_tan.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -421,7 +393,7 @@ class Ui_MainWindow(object):
         self.btn_y.setObjectName(u"btn_y")
         sizePolicy1.setHeightForWidth(self.btn_y.sizePolicy().hasHeightForWidth())
         self.btn_y.setSizePolicy(sizePolicy1)
-        self.btn_y.setFont(font7)
+        self.btn_y.setFont(font2)
         self.btn_y.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_y.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -432,7 +404,7 @@ class Ui_MainWindow(object):
         self.btn_square.setObjectName(u"btn_square")
         sizePolicy.setHeightForWidth(self.btn_square.sizePolicy().hasHeightForWidth())
         self.btn_square.setSizePolicy(sizePolicy)
-        self.btn_square.setFont(font5)
+        self.btn_square.setFont(font1)
         self.btn_square.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_square.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;\n"
@@ -444,7 +416,7 @@ class Ui_MainWindow(object):
         self.btn_e.setObjectName(u"btn_e")
         sizePolicy.setHeightForWidth(self.btn_e.sizePolicy().hasHeightForWidth())
         self.btn_e.setSizePolicy(sizePolicy)
-        self.btn_e.setFont(font5)
+        self.btn_e.setFont(font1)
         self.btn_e.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_e.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -455,7 +427,7 @@ class Ui_MainWindow(object):
         self.btn_lg2.setObjectName(u"btn_lg2")
         sizePolicy.setHeightForWidth(self.btn_lg2.sizePolicy().hasHeightForWidth())
         self.btn_lg2.setSizePolicy(sizePolicy)
-        self.btn_lg2.setFont(font5)
+        self.btn_lg2.setFont(font1)
         self.btn_lg2.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_lg2.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -466,7 +438,7 @@ class Ui_MainWindow(object):
         self.btn_equal.setObjectName(u"btn_equal")
         sizePolicy.setHeightForWidth(self.btn_equal.sizePolicy().hasHeightForWidth())
         self.btn_equal.setSizePolicy(sizePolicy)
-        self.btn_equal.setFont(font3)
+        self.btn_equal.setFont(font)
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.setStyleSheet(u"background-color: green;\n"
 "color: white;")
@@ -477,7 +449,7 @@ class Ui_MainWindow(object):
         self.btn_4.setObjectName(u"btn_4")
         sizePolicy.setHeightForWidth(self.btn_4.sizePolicy().hasHeightForWidth())
         self.btn_4.setSizePolicy(sizePolicy)
-        self.btn_4.setFont(font3)
+        self.btn_4.setFont(font)
         self.btn_4.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_4.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -492,7 +464,7 @@ class Ui_MainWindow(object):
         self.btn_max.setObjectName(u"btn_max")
         sizePolicy.setHeightForWidth(self.btn_max.sizePolicy().hasHeightForWidth())
         self.btn_max.setSizePolicy(sizePolicy)
-        self.btn_max.setFont(font5)
+        self.btn_max.setFont(font1)
         self.btn_max.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_max.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -503,7 +475,7 @@ class Ui_MainWindow(object):
         self.btn_10powerX.setObjectName(u"btn_10powerX")
         sizePolicy.setHeightForWidth(self.btn_10powerX.sizePolicy().hasHeightForWidth())
         self.btn_10powerX.setSizePolicy(sizePolicy)
-        self.btn_10powerX.setFont(font5)
+        self.btn_10powerX.setFont(font1)
         self.btn_10powerX.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_10powerX.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -514,7 +486,7 @@ class Ui_MainWindow(object):
         self.btn_6.setObjectName(u"btn_6")
         sizePolicy.setHeightForWidth(self.btn_6.sizePolicy().hasHeightForWidth())
         self.btn_6.setSizePolicy(sizePolicy)
-        self.btn_6.setFont(font3)
+        self.btn_6.setFont(font)
         self.btn_6.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_6.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -525,7 +497,7 @@ class Ui_MainWindow(object):
         self.btn_5.setObjectName(u"btn_5")
         sizePolicy.setHeightForWidth(self.btn_5.sizePolicy().hasHeightForWidth())
         self.btn_5.setSizePolicy(sizePolicy)
-        self.btn_5.setFont(font3)
+        self.btn_5.setFont(font)
         self.btn_5.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_5.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -536,7 +508,7 @@ class Ui_MainWindow(object):
         self.btn_7.setObjectName(u"btn_7")
         sizePolicy.setHeightForWidth(self.btn_7.sizePolicy().hasHeightForWidth())
         self.btn_7.setSizePolicy(sizePolicy)
-        self.btn_7.setFont(font3)
+        self.btn_7.setFont(font)
         self.btn_7.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_7.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -547,7 +519,7 @@ class Ui_MainWindow(object):
         self.btn_cbrt.setObjectName(u"btn_cbrt")
         sizePolicy.setHeightForWidth(self.btn_cbrt.sizePolicy().hasHeightForWidth())
         self.btn_cbrt.setSizePolicy(sizePolicy)
-        self.btn_cbrt.setFont(font5)
+        self.btn_cbrt.setFont(font1)
         self.btn_cbrt.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_cbrt.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -558,7 +530,7 @@ class Ui_MainWindow(object):
         self.btn_cosh.setObjectName(u"btn_cosh")
         sizePolicy.setHeightForWidth(self.btn_cosh.sizePolicy().hasHeightForWidth())
         self.btn_cosh.setSizePolicy(sizePolicy)
-        self.btn_cosh.setFont(font5)
+        self.btn_cosh.setFont(font1)
         self.btn_cosh.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_cosh.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -569,7 +541,7 @@ class Ui_MainWindow(object):
         self.btn_divide.setObjectName(u"btn_divide")
         sizePolicy.setHeightForWidth(self.btn_divide.sizePolicy().hasHeightForWidth())
         self.btn_divide.setSizePolicy(sizePolicy)
-        self.btn_divide.setFont(font6)
+        self.btn_divide.setFont(font1)
         self.btn_divide.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_divide.setStyleSheet(u"background-color: orange;\n"
 "color: black;")
@@ -580,7 +552,7 @@ class Ui_MainWindow(object):
         self.btn_9.setObjectName(u"btn_9")
         sizePolicy.setHeightForWidth(self.btn_9.sizePolicy().hasHeightForWidth())
         self.btn_9.setSizePolicy(sizePolicy)
-        self.btn_9.setFont(font3)
+        self.btn_9.setFont(font)
         self.btn_9.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_9.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -591,7 +563,7 @@ class Ui_MainWindow(object):
         self.btn_dot.setObjectName(u"btn_dot")
         sizePolicy.setHeightForWidth(self.btn_dot.sizePolicy().hasHeightForWidth())
         self.btn_dot.setSizePolicy(sizePolicy)
-        self.btn_dot.setFont(font3)
+        self.btn_dot.setFont(font)
         self.btn_dot.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_dot.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -602,7 +574,7 @@ class Ui_MainWindow(object):
         self.btn_unary_minus.setObjectName(u"btn_unary_minus")
         sizePolicy.setHeightForWidth(self.btn_unary_minus.sizePolicy().hasHeightForWidth())
         self.btn_unary_minus.setSizePolicy(sizePolicy)
-        self.btn_unary_minus.setFont(font6)
+        self.btn_unary_minus.setFont(font1)
         self.btn_unary_minus.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_unary_minus.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -613,7 +585,7 @@ class Ui_MainWindow(object):
         self.btn_YrootX.setObjectName(u"btn_YrootX")
         sizePolicy.setHeightForWidth(self.btn_YrootX.sizePolicy().hasHeightForWidth())
         self.btn_YrootX.setSizePolicy(sizePolicy)
-        self.btn_YrootX.setFont(font5)
+        self.btn_YrootX.setFont(font1)
         self.btn_YrootX.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_YrootX.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -624,11 +596,7 @@ class Ui_MainWindow(object):
         self.btn_plot.setObjectName(u"btn_plot")
         sizePolicy1.setHeightForWidth(self.btn_plot.sizePolicy().hasHeightForWidth())
         self.btn_plot.setSizePolicy(sizePolicy1)
-        font9 = QFont()
-        font9.setFamilies([u".AppleSystemUIFont"])
-        font9.setPointSize(25)
-        font9.setBold(True)
-        self.btn_plot.setFont(font9)
+        self.btn_plot.setFont(font1)
         self.btn_plot.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_plot.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -639,7 +607,7 @@ class Ui_MainWindow(object):
         self.btn_log.setObjectName(u"btn_log")
         sizePolicy.setHeightForWidth(self.btn_log.sizePolicy().hasHeightForWidth())
         self.btn_log.setSizePolicy(sizePolicy)
-        self.btn_log.setFont(font5)
+        self.btn_log.setFont(font1)
         self.btn_log.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_log.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -650,7 +618,7 @@ class Ui_MainWindow(object):
         self.btn_minus.setObjectName(u"btn_minus")
         sizePolicy.setHeightForWidth(self.btn_minus.sizePolicy().hasHeightForWidth())
         self.btn_minus.setSizePolicy(sizePolicy)
-        self.btn_minus.setFont(font3)
+        self.btn_minus.setFont(font)
         self.btn_minus.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_minus.setStyleSheet(u"background-color: orange;\n"
 "color: black;")
@@ -661,7 +629,7 @@ class Ui_MainWindow(object):
         self.btn_3.setObjectName(u"btn_3")
         sizePolicy.setHeightForWidth(self.btn_3.sizePolicy().hasHeightForWidth())
         self.btn_3.setSizePolicy(sizePolicy)
-        self.btn_3.setFont(font3)
+        self.btn_3.setFont(font)
         self.btn_3.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_3.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -672,7 +640,7 @@ class Ui_MainWindow(object):
         self.btn_1.setObjectName(u"btn_1")
         sizePolicy.setHeightForWidth(self.btn_1.sizePolicy().hasHeightForWidth())
         self.btn_1.setSizePolicy(sizePolicy)
-        self.btn_1.setFont(font3)
+        self.btn_1.setFont(font)
         self.btn_1.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_1.setStyleSheet(u"background-color : rgb(66, 66, 66);\n"
 "color : white;")
@@ -683,7 +651,7 @@ class Ui_MainWindow(object):
         self.btn_XpowerY.setObjectName(u"btn_XpowerY")
         sizePolicy.setHeightForWidth(self.btn_XpowerY.sizePolicy().hasHeightForWidth())
         self.btn_XpowerY.setSizePolicy(sizePolicy)
-        self.btn_XpowerY.setFont(font5)
+        self.btn_XpowerY.setFont(font1)
         self.btn_XpowerY.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_XpowerY.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -694,7 +662,7 @@ class Ui_MainWindow(object):
         self.btn_bracket_right.setObjectName(u"btn_bracket_right")
         sizePolicy.setHeightForWidth(self.btn_bracket_right.sizePolicy().hasHeightForWidth())
         self.btn_bracket_right.setSizePolicy(sizePolicy)
-        self.btn_bracket_right.setFont(font3)
+        self.btn_bracket_right.setFont(font)
         self.btn_bracket_right.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_bracket_right.setStyleSheet(u"background-color: rgb(128, 128, 128);\n"
 "color: white;")
@@ -705,7 +673,7 @@ class Ui_MainWindow(object):
         self.btn_cube.setObjectName(u"btn_cube")
         sizePolicy.setHeightForWidth(self.btn_cube.sizePolicy().hasHeightForWidth())
         self.btn_cube.setSizePolicy(sizePolicy)
-        self.btn_cube.setFont(font5)
+        self.btn_cube.setFont(font1)
         self.btn_cube.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_cube.setStyleSheet(u"background-color: lightgrey;\n"
 "color: black;")
@@ -714,7 +682,7 @@ class Ui_MainWindow(object):
 
         self.btn_RAD = QPushButton(self.centralwidget)
         self.btn_RAD.setObjectName(u"btn_RAD")
-        self.btn_RAD.setFont(font8)
+        self.btn_RAD.setFont(font2)
         self.btn_RAD.setStyleSheet(u"background-color: lightgrey;\n"
 "color: salmon;\n"
 "border: 1px;")
@@ -745,14 +713,10 @@ class Ui_MainWindow(object):
         MainWindow.setStatusBar(self.status_bar)
         self.menu_bar = QMenuBar(MainWindow)
         self.menu_bar.setObjectName(u"menu_bar")
+        self.menu_bar.setGeometry(QRect(0, 0, 750, 30))
         MainWindow.setMenuBar(self.menu_bar)
         self.toolbar = QToolBar(MainWindow)
         self.toolbar.setObjectName(u"toolbar")
-        font10 = QFont()
-        font10.setFamilies([u"Courier New"])
-        font10.setPointSize(25)
-        font10.setWeight(QFont.DemiBold)
-        self.toolbar.setFont(font10)
         self.toolbar.setMovable(False)
         self.toolbar.setFloatable(False)
         MainWindow.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.toolbar)
