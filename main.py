@@ -285,6 +285,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return (int(a_integer) & int(b_integer))
 
         self.log.exit("bitwise_and")
+        self.error_sound.play()
         raise ValueError("Bitwise AND requires integers, got float(s)!")
 
     #
@@ -298,10 +299,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         b_fractional, b_integer = math.modf(b)
 
         if a_fractional != 0.0 or b_fractional != 0.0:
+            self.error_sound.play()
             self.log.exit("bitwise_lshift")
             raise ValueError("Bitwise '<<' requires integers, got float(s)!")
 
         if b_integer <= 0.0:
+            self.error_sound.play()
             self.log.exit("bitwise_lshift")
             raise_str = "Bitwise '<<' requires positive value as 2nd argument!"
             raise ValueError(raise_str)
@@ -323,6 +326,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return (~int(integer))
 
         self.log.exit("bitwise_not")
+        self.error_sound.play()
         raise ValueError("Bitwise NOT requires an integer, got a float!")
 
     #
@@ -340,6 +344,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return (int(a_integer) | int(b_integer))
 
         self.log.exit("bitwise_or")
+        self.error_sound.play()
         raise ValueError("Bitwise OR requires integers, got float(s)!")
 
     #
@@ -353,10 +358,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         b_fractional, b_integer = math.modf(b)
 
         if a_fractional != 0.0 or b_fractional != 0.0:
+            self.error_sound.play()
             self.log.exit("bitwise_rshift")
             raise ValueError("Bitwise '>>' requires integers, got float(s)!")
 
         if b_integer <= 0.0:
+            self.error_sound.play()
             self.log.exit("bitwise_rshift")
             raise_str = "Bitwise '>>' requires positive value as 2nd argument!"
             raise ValueError(raise_str)
@@ -379,6 +386,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return (int(a_integer) ^ int(b_integer))
 
         self.log.exit("bitwise_xor")
+        self.error_sound.play()
         raise ValueError("Bitwise XOR requires integers, got float(s)!")
 
     #
@@ -697,6 +705,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
                 # '%', '!', 'b', 'h'
                 if len(stack) < 1:
+                    self.error_sound.play()
                     raise IndexError("To few operands for operator!")
                 a = stack.pop()
                 if token == '%':
@@ -712,6 +721,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 # '+', '-', '*', '/', '^'
 
                 if len(stack) < 2:
+                    self.error_sound.play()
                     raise IndexError("To few operands for operator!")
 
                 b = stack.pop()
@@ -752,6 +762,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 func, num_args = self.functions[token]
 
                 if len(stack) < num_args:
+                    self.error_sound.play()
                     raise IndexError(f"Too few operands for function {token}!")
 
                 if num_args == 1:
@@ -903,6 +914,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         if number < 0:
             self.log.exit("fac")
+            self.error_sound.play()
             raise ValueError("Factorial is not defined for negative numbers!")
 
         fractional, integer = math.modf(number)
@@ -912,6 +924,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return math.integer.factorial(int(integer))
 
         self.log.exit("fac")
+        self.error_sound.play()
         raise ValueError("Factorial requires an integer, got a float!")
 
     #
@@ -932,6 +945,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         postfix_list = list(self.postfix_operators)
 
         def reject(reason):
+            self.error_sound.play()
             msg = f"Validation is blocking: {reason}"
             self.status_lbl.setText(msg)
             self.log.warning(msg)
@@ -941,10 +955,13 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if new_char == "=":
 
             if not expression:
+                self.error_sound.play()
                 return reject("Empty expression!")
             if last_char in infix_list or last_char in ("(", ","):
+                self.error_sound.play()
                 return reject(f"Expression cannot end with '{last_char}'!")
             if expression.count("(") != expression.count(")"):
+                self.error_sound.play()
                 return reject("Unclosed parentheses!")
 
         else:
@@ -1310,19 +1327,19 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.error_sound = QSoundEffect()
         self.error_sound.setSource(
-            QUrl.fromLocalFile(":ui/error.wav")
+            QUrl.fromLocalFile(":/ui/error.wav")
         )
         self.error_sound.setVolume(1.0)
 
         self.btn_key_sound = QSoundEffect()
         self.btn_key_sound.setSource(
-            QUrl.fromLocalFile(":ui/btn_key.wav")
+            QUrl.fromLocalFile(":/ui/btn_key.wav")
         )
         self.btn_key_sound.setVolume(1.0)
 
         self.toggle_sound = QSoundEffect()
         self.toggle_sound.setSource(
-            QUrl.fromLocalFile(":ui/toggle.wav")
+            QUrl.fromLocalFile(":/ui/toggle.wav")
         )
         self.toggle_sound.setVolume(1.0)
 
@@ -1534,6 +1551,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.is_2d_visible = not self.is_2d_visible
 
         if not hasattr(self, 'plot_2d') or self.plot_2d is None:
+            self.error_sound.play()
             self.status_lbl.setText("Error: 2D plot window not available!")
             self.log.error("Error: 2D plot window not available!")
             self.log.exit("toggle_2d_window")
@@ -1559,6 +1577,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.is_3d_visible = not self.is_3d_visible
 
         if not hasattr(self, 'plot_3d') or self.plot_3d is None:
+            self.error_sound.play()
             self.status_lbl.setText("Error: 3D plot window not available!")
             self.log.error("Error: 3D plot window not available!")
             self.log.exit("toggle_3d_window")
