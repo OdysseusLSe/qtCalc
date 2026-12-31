@@ -45,7 +45,7 @@ if [[ "$1" ]]; then
     iconutil -c icns icon.iconset
     rm -r icon.iconset
 
-    # Build app iconset for Windows
+    # Build app icons for Windows
 
     echo "Building app icons for Windows..."
 
