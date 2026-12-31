@@ -1,0 +1,92 @@
+name: Build Windows & macOS App
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Build EXE
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --icon=ui/icon.ico --name qtCalc main.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: qtCalc-windows
+          path: dist/qtCalc.exe
+          archive: true
+          if-no-files-found: error
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Build APP bundle
+        run: |
+          ICON=""
+          if [ -f ui/icon.icns ]; then ICON="--icon=ui/icon.icns"; fi
+          pyinstaller --noconfirm --onefile --windowed $ICON --name qtCalc main.py
+      - name: Create DMG
+        run: |
+          mkdir -p dist/dmg
+          cp -R dist/qtCalc.app dist/dmg/
+          ln -s /Applications dist/dmg/Applications
+          DMG="dist/qtCalc-${GITHUB_REF_NAME}-macos-$(uname -m).dmg"
+          hdiutil create -volname "qtCalc" -srcfolder dist/dmg -ov -format UDZO "$DMG"
+          ls -lh "$DMG"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: qtCalc-macos
+          path: dist/qtCalc-*.dmg
+          archive: true
+          if-no-files-found: error
+
+  release:
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: qtCalc-windows
+          path: dist/
+      - uses: actions/download-artifact@v8
+        with:
+          name: qtCalc-macos
+          path: dist/
+      - name: Rename Windows executable
+        run: mv dist/qtCalc.exe "dist/qtCalc-${GITHUB_REF_NAME}-windows.exe"
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/qtCalc-${{ github.ref_name }}-windows.exe
+            dist/qtCalc-${{ github.ref_name }}-macos-*.dmg
+          generate_release_notes: true
+          fail_on_unmatched_files: true
