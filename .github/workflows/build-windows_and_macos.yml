@@ -60,25 +60,38 @@ jobs:
 
       - name: Build APP bundle
         run: |
-          ICON=""
-          if [ -f ui/icon.icns ]; then ICON="--icon=ui/icon.icns"; fi
-          pyinstaller --noconfirm --onefile --windowed $ICON --name qtCalc main.py
+          pyinstaller --noconfirm --onefile --windowed --icon=ui/icon.icns --name qtCalc main.py
           du -sh dist/qtCalc.app
           df -h /
 
       - name: Create DMG
         run: |
           set -euo pipefail
-          STAGE="$(mktemp -d)"
-          cp -R dist/qtCalc.app "$STAGE/"
+          STAGE="$RUNNER_TEMP/stage"
+          rm -rf "$STAGE"; mkdir -p "$STAGE"
+          ditto dist/qtCalc.app "$STAGE/qtCalc.app"
           ln -s /Applications "$STAGE/Applications"
-          DMG="$RUNNER_TEMP/qtCalc-${GITHUB_REF_NAME}-macos-$(uname -m).dmg"
-          hdiutil create -volname "qtCalc" -srcfolder "$STAGE" \
-            -ov -format UDZO "$DMG"
-          rm -rf "$STAGE"
-          mv "$DMG" dist/
-          ls -lh dist/qtCalc-*.dmg
-          df -h /
+
+          # Image-Größe: App-Größe + 50 % Puffer, mindestens 100 MB Reserve
+          APPMB=$(du -sm dist/qtCalc.app | cut -f1)
+          SIZEMB=$(( APPMB + APPMB / 2 + 100 ))
+          echo "App: ${APPMB} MB, Image: ${SIZEMB} MB"
+
+          RW="$RUNNER_TEMP/qtCalc-rw.dmg"
+          rm -f "$RW"
+          hdiutil create -size "${SIZEMB}m" -fs "HFS+" -volname "qtCalc" \
+            -type UDIF -ov "$RW"
+
+          hdiutil attach "$RW" -nobrowse -mountpoint /Volumes/qtCalc
+          df -h /Volumes/qtCalc          # Kontrolle: passt das Bundle hinein?
+          cp -R "$STAGE/qtCalc.app" /Volumes/qtCalc/
+          ln -s /Applications /Volumes/qtCalc/Applications
+          hdiutil detach /Volumes/qtCalc
+
+          OUT="dist/qtCalc-${GITHUB_REF_NAME}-macos-$(uname -m)"
+          hdiutil convert "$RW" -format UDZO -ov -o "$OUT"
+          rm -f "$RW"; rm -rf "$STAGE"
+          ls -lh "$OUT.dmg"
         env:
           TMPDIR: ${{ runner.temp }}
 
