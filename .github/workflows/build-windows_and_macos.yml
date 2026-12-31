@@ -37,33 +37,56 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Free disk space
+        run: |
+          df -h /
+          du -sh ~/Library/Caches 2>/dev/null || true
+          sudo rm -rf /Users/runner/Library/Caches/* 2>/dev/null || true
+          sudo rm -rf /Users/runner/Library/Developer/CoreSimulator/Caches/* 2>/dev/null || true
+          rm -rf ~/.cache/pip 2>/dev/null || true
+          df -h /
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
           cache: "pip"
           cache-dependency-path: "requirements.txt"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
+
       - name: Build APP bundle
         run: |
           ICON=""
           if [ -f ui/icon.icns ]; then ICON="--icon=ui/icon.icns"; fi
           pyinstaller --noconfirm --onefile --windowed $ICON --name qtCalc main.py
+          du -sh dist/qtCalc.app
+          df -h /
+
       - name: Create DMG
         run: |
-          mkdir -p dist/dmg
-          cp -R dist/qtCalc.app dist/dmg/
-          ln -s /Applications dist/dmg/Applications
-          DMG="dist/qtCalc-${GITHUB_REF_NAME}-macos-$(uname -m).dmg"
-          hdiutil create -volname "qtCalc" -srcfolder dist/dmg -ov -format UDZO "$DMG"
-          ls -lh "$DMG"
+          set -euo pipefail
+          STAGE="$(mktemp -d)"
+          cp -R dist/qtCalc.app "$STAGE/"
+          ln -s /Applications "$STAGE/Applications"
+          DMG="$RUNNER_TEMP/qtCalc-${GITHUB_REF_NAME}-macos-$(uname -m).dmg"
+          hdiutil create -volname "qtCalc" -srcfolder "$STAGE" \
+            -ov -format UDZO "$DMG"
+          rm -rf "$STAGE"
+          mv "$DMG" dist/
+          ls -lh dist/qtCalc-*.dmg
+          df -h /
+        env:
+          TMPDIR: ${{ runner.temp }}
+
       - uses: actions/upload-artifact@v7
         with:
           name: qtCalc-macos
           path: dist/qtCalc-*.dmg
-          archive: true
+          archive: false
           if-no-files-found: error
 
   release:
