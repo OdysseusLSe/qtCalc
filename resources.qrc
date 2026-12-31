@@ -23,6 +23,7 @@
     <file>ui/delete_black.png</file>
     <file>ui/delete_white.png</file>
     <file>ui/icon.icns</file>
+    <file>ui/icon.ico</file>
 
     <!-- Sounds -->
     <file>ui/btn_key.wav</file>
