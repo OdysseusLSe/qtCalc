@@ -367,7 +367,7 @@ code {
   </script>
 <h1 id="qtcalc">qtCalc</h1>
 <p>Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python).
-The following text and images are based on qtCalc v20261230.2.</p>
+The following text and images are based on qtCalc v20270101.1.</p>
 <h2 id="introduction">Introduction</h2>
 <p>This app simulates a desktop calculator. It provides features like</p>
 <ul>
@@ -437,9 +437,11 @@ code. On macOS I used this command to transform MP3 files to WAV files:</p>
 <p>In the next step you have to change in the directory where &quot;main.py&quot; is and
 execute the following line in a terminal:</p>
 <p>macOS:<br>
-<code>pyinstaller --windowed --icon=ui/icon.icns --name=qtCalc main.py</code></p>
+<code>pyinstaller --noconfirm --windowed --icon=ui/icon.icns --name=qtCalc main.py</code></p>
 <p>Windows 11:<br>
-<code>pyinstaller --noconsole --onefile --icon=ui/Calculator.ico main.py</code></p>
+<code>pyinstaller --noconfirm --onefile --windowed --icon=ui/icon.ico --name qtCalc main.py</code></p>
+<p>Recommendation: In the directory <code>github-actions</code> you can find an YAML file to
+build for Windows as a GitHub-Action.</p>
 <h2 id="download--installation">Download &amp; Installation</h2>
 <h3 id="macos">macOS</h3>
 <ul>

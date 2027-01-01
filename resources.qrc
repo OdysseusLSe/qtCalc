@@ -1,5 +1,7 @@
 <!DOCTYPE RCC><RCC version="1.0">
 <qresource prefix="/">
+    <file>ui/splash_screen.png</file>
+
     <!-- Color palettes -->
     <file>ui/cividis.png</file>
     <file>ui/plasma.png</file>

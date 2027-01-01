@@ -1,7 +1,7 @@
 # qtCalc
 
 Calculator written with Python 3 and PySide 6 (Qt GUI framework for Python).
-The following text and images are based on qtCalc v20261231.1.
+The following text and images are based on qtCalc v20270101.1.
 
 ## Introduction
 
@@ -100,10 +100,13 @@ In the next step you have to change in the directory where "main.py" is and
 execute the following line in a terminal:
 
 macOS:\
-`pyinstaller --windowed --icon=ui/icon.icns --name=qtCalc main.py`
+`pyinstaller --noconfirm --windowed --icon=ui/icon.icns --name=qtCalc main.py`
 
 Windows 11:\
-`pyinstaller --noconsole --onefile --icon=ui/Calculator.ico main.py`
+`pyinstaller --noconfirm --onefile --windowed --icon=ui/icon.ico --name qtCalc main.py`
+
+Recommendation: In the directory `github-actions` you can find an YAML file to
+build for Windows as a GitHub-Action.
 
 ## Download & Installation
 

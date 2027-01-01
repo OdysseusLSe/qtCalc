@@ -31,7 +31,7 @@ from osarch import detect_system_architecture
 from platformdirs import user_log_path
 
 from PySide6 import QtWidgets
-from PySide6.QtCore import QEvent, QFile, Qt, QTextStream, QUrl
+from PySide6.QtCore import QEvent, QFile, Qt, QTextStream, QTimer, QUrl
 from PySide6.QtGui import (
     QAction,
     QBrush,
@@ -39,7 +39,8 @@ from PySide6.QtGui import (
     QFont,
     QFontDatabase,
     QIcon,
-    QKeySequence
+    QKeySequence,
+    QPixmap
 )
 from PySide6.QtMultimedia import QSoundEffect
 from PySide6.QtWidgets import (
@@ -50,6 +51,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSizePolicy,
+    QSplashScreen,
     QToolButton,
     QWidget
 )
@@ -64,7 +66,7 @@ from ReadmeDialog import ReadmeDialog
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "v20261231.1"
+APP_VERSION = "v20270101.1"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -80,6 +82,22 @@ def make_font(size_delta: int = 0, weight: QFont.Weight = QFont.Weight.Normal) -
     font.setPointSize(font.pointSize() + size_delta)
     font.setWeight(weight)
     return font
+
+
+#
+# -----------------------------------------------
+#
+
+class PersistentSplash(QSplashScreen):
+    def __init__(self, pixmap: QPixmap):
+        super().__init__(
+            pixmap,
+            Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint,
+        )
+        self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow, True)
+
+    def mousePressEvent(self, event):
+        event.ignore()
 
 
 #
@@ -1984,12 +2002,28 @@ if __name__ == "__main__":
     except Exception:
         print("Cannot load application icon!")
 
-    if args.expression == "":
-        win = MainWindow(path_2_icon)
+    splash = None
+    pixmap = QPixmap(":/ui/splash_screen.png")
+    if pixmap.isNull():
+        print("Splash screen not found: ':/ui/splash.png'")
     else:
-        win = MainWindow(path_2_icon, expression=args.expression)
+        splash = PersistentSplash(pixmap)
+        splash.show()
+        app.processEvents()
 
-    win.show()
-    win.setFocus()
+    if args.expression == "":
+        window = MainWindow(path_2_icon)
+    else:
+        window = MainWindow(path_2_icon, expression=args.expression)
+
+    def show_main():
+        window.show()
+        window.raise_()
+        window.activateWindow()
+        if splash is not None:
+            splash.finish(window)
+
+    # window.setFocus()
+    QTimer.singleShot(0, lambda: QTimer.singleShot(3000, show_main))
 
 sys.exit(app.exec())
