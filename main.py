@@ -66,7 +66,7 @@ from ReadmeDialog import ReadmeDialog
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "v20270101.1"
+APP_VERSION = "v20270101.2"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -209,6 +209,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Advanced Operator Methods
+    # -----------------------------------------------
     #
 
     def advanced_operator(self):
@@ -290,6 +292,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Bitwise AND
+    # -----------------------------------------------
     #
 
     def bitwise_and(self, a, b):
@@ -308,10 +312,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Bitwise Left Shift
+    # -----------------------------------------------
     #
 
     def bitwise_lshift(self, a, b):
-        self.log.entry(f"bitwise_LShift({a},{b})")
+        self.log.entry(f"bitwise_lshift({a},{b})")
 
         a_fractional, a_integer = math.modf(a)
         b_fractional, b_integer = math.modf(b)
@@ -332,6 +338,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Bitwise NOT
+    # -----------------------------------------------
     #
 
     def bitwise_not(self, a):
@@ -348,6 +356,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         raise ValueError("Bitwise NOT requires an integer, got a float!")
 
     #
+    # -----------------------------------------------
+    # Bitwise OR
     # -----------------------------------------------
     #
 
@@ -367,10 +377,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Bitwise Right Shift
+    # -----------------------------------------------
     #
 
     def bitwise_rshift(self, a, b):
-        self.log.entry(f"bitwise_LShift({a},{b})")
+        self.log.entry(f"bitwise_rshift({a},{b})")
 
         a_fractional, a_integer = math.modf(a)
         b_fractional, b_integer = math.modf(b)
@@ -391,6 +403,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Bitwise XOR
+    # -----------------------------------------------
     #
 
     def bitwise_xor(self, a, b):
@@ -408,6 +422,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         raise ValueError("Bitwise XOR requires integers, got float(s)!")
 
     #
+    # -----------------------------------------------
+    # Map buttons to their corresponding expressions
     # -----------------------------------------------
     #
 
@@ -486,6 +502,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Convert decimal to binary
+    # -----------------------------------------------
     #
 
     def dec_2_bin(self, value):
@@ -500,6 +518,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         return binary_string
 
     #
+    # -----------------------------------------------
+    # Define toolbar actions
     # -----------------------------------------------
     #
 
@@ -573,6 +593,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("define_actions")
 
     #
+    # -----------------------------------------------
+    # Evaluate a 2D curve
     # -----------------------------------------------
     #
 
@@ -706,6 +728,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Evaluate Reverse Polish Notation
+    # -----------------------------------------------
     #
 
     def evaluate_rpn(self, postfix_tokens):
@@ -805,6 +829,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Evaluate a surface expression
+    # -----------------------------------------------
     #
 
     def evaluate_surface(
@@ -843,6 +869,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Handle filter events
+    # -----------------------------------------------
     #
 
     def eventFilter(self, watched, event):
@@ -857,6 +885,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         return super().eventFilter(watched, event)
 
     #
+    # -----------------------------------------------
+    # Exit the application
     # -----------------------------------------------
     #
 
@@ -924,6 +954,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("expression_to_history")
 
     #
+    # -----------------------------------------------
+    # Calculate the factorial of a number
     # -----------------------------------------------
     #
 
@@ -1129,6 +1161,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Handle key press events
+    # -----------------------------------------------
     #
 
     def keyPressEvent(self, event):
@@ -1193,6 +1227,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Handle button click events
+    # -----------------------------------------------
     #
 
     def on_button_clicked(self):
@@ -1229,7 +1265,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
-    #
+    # Handle double-click events on history items
+    # -----------------------------------------------
 
     def on_item_double_clicked(self, item):
         self.log.entry("on_item_double_clicked(item)")
@@ -1260,6 +1297,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("on_item_double_clicked")
 
     #
+    # -----------------------------------------------
+    # Plot the expression in a new window (2D or 3D)
     # -----------------------------------------------
     #
 
@@ -1338,6 +1377,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Preload sounds
+    # -----------------------------------------------
     #
 
     def preload_sounds(self):
@@ -1366,6 +1407,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("preload_sounds")
 
     #
+    # -----------------------------------------------
+    # Set the font for all widgets depending on the OS
     # -----------------------------------------------
     #
 
@@ -1472,6 +1515,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Show the README file
+    # -----------------------------------------------
     #
 
     def show_readme(self):
@@ -1484,6 +1529,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("show_readme")
 
     #
+    # -----------------------------------------------
+    # Shunting Yard Algorithm
     # -----------------------------------------------
     #
 
@@ -1550,6 +1597,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Theme changed by OS
+    # -----------------------------------------------
     #
 
     def theme_changed_by_os(self, scheme):
@@ -1560,6 +1609,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("theme_changed_by_os")
 
     #
+    # -----------------------------------------------
+    # Toggle the 2D window
     # -----------------------------------------------
     #
 
@@ -1587,6 +1638,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Toggle the 3D window
+    # -----------------------------------------------
     #
 
     def toggle_3d_window(self):
@@ -1612,6 +1665,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("toggle_3d_window")
 
     #
+    # -----------------------------------------------
+    # Toggle between degree and radian mode
     # -----------------------------------------------
     #
 
@@ -1661,6 +1716,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Toggle sound on/off
+    # -----------------------------------------------
     #
 
     def toggle_sound_on_off(self):
@@ -1684,6 +1741,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.log.exit("toggle_sound_on_off")
 
     #
+    # -----------------------------------------------
+    # Toggle the 2nd function
     # -----------------------------------------------
     #
 
@@ -1824,6 +1883,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     #
     # -----------------------------------------------
+    # Toggle the theme
+    # -----------------------------------------------
     #
 
     def toggle_theme(self, use_sytem_theme=False):
@@ -1899,9 +1960,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.log.exit("update_expression")
 
-#
-# -----------------------------------------------
-#
+    #
+    # -----------------------------------------------
+    # Calculate the y-th root of x
+    # -----------------------------------------------
+    #
 
     def yth_root_of_x(self, x, y):
         self.log.entry(f"yth_root_of_x(x={x},y={y})")
@@ -1921,6 +1984,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 if __name__ == "__main__":
 
+    # -----------------------------------------------
+    # Detect OS and architecture
+    # -----------------------------------------------
+
     OS_NAME, OS_ARCH = detect_system_architecture()
 
     print()
@@ -1929,6 +1996,10 @@ if __name__ == "__main__":
     print(starting_string)
 
     welcome_string = f"Welcome to '{APP_NAME}-{APP_VERSION}'"
+
+    # -----------------------------------------------
+    # Parse command-line arguments
+
     parser = argparse.ArgumentParser(description=welcome_string)
 
     # Add an argument to accept a debug level (0 for no debug, 1 for debug)
@@ -1945,6 +2016,10 @@ if __name__ == "__main__":
     )
 
     args = parser.parse_args()
+
+    # -----------------------------------------------
+    # Configure logging based on the debug argument
+    # -----------------------------------------------
 
     if args.debug == 0:
 
@@ -1978,6 +2053,10 @@ if __name__ == "__main__":
     app.setStyle('Fusion')
     app.setApplicationName(APP_NAME)
 
+    # -----------------------------------------------
+    # Set application font depending on OS
+    # -----------------------------------------------
+
     font = QFontDatabase.systemFont(QFontDatabase.SystemFont.GeneralFont)
     if OS_NAME.lower() == "darwin":
         font.setPointSize(13)
@@ -1997,15 +2076,23 @@ if __name__ == "__main__":
 
     app.setFont(font)
 
+    # -----------------------------------------------
+    # Set application icon
+    # -----------------------------------------------
+
     try:
         app.setWindowIcon(QIcon(path_2_icon))
     except Exception:
         print("Cannot load application icon!")
 
+    # -----------------------------------------------
+    # Show splash screen if available
+    # -----------------------------------------------
+
     splash = None
     pixmap = QPixmap(":/ui/splash_screen.png")
     if pixmap.isNull():
-        print("Splash screen not found: ':/ui/splash.png'")
+        print("Splash screen not found: ':/ui/splash_screen.png'")
     else:
         splash = PersistentSplash(pixmap)
         splash.show()
@@ -2023,7 +2110,6 @@ if __name__ == "__main__":
         if splash is not None:
             splash.finish(window)
 
-    # window.setFocus()
     QTimer.singleShot(0, lambda: QTimer.singleShot(3000, show_main))
 
 sys.exit(app.exec())
