@@ -16,12 +16,28 @@
 # If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
 #
 
+import importlib.util
+import os
+import sys
+
+
+def get_pyi_splash():
+    if "_PYI_SPLASH_IPC" in os.environ and importlib.util.find_spec("pyi_splash"):
+        import pyi_splash
+        if pyi_splash.is_alive():
+            return pyi_splash
+    return None
+
+
+splash = get_pyi_splash()
+if splash:
+    splash.update_text("Loading application ...")
+
 import argparse
 import math
 import platform
 import pprint
 import re
-import sys
 
 import logging as pylog
 import numpy as np
@@ -66,7 +82,7 @@ from ReadmeDialog import ReadmeDialog
 import resources_rc
 
 APP_NAME    = "qtCalc"
-APP_VERSION = "v20270101.2"
+APP_VERSION = "v20270101.3"
 APP_L_ICON  = ""
 APP_M_ICON  = ":/ui/icon.icns"
 APP_W_ICON  = ":/ui/icon.ico"
@@ -2053,6 +2069,10 @@ if __name__ == "__main__":
     app.setStyle('Fusion')
     app.setApplicationName(APP_NAME)
 
+
+    if splash:
+        splash.update_text("Starting application ...")
+
     # -----------------------------------------------
     # Set application font depending on OS
     # -----------------------------------------------
@@ -2085,31 +2105,19 @@ if __name__ == "__main__":
     except Exception:
         print("Cannot load application icon!")
 
-    # -----------------------------------------------
-    # Show splash screen if available
-    # -----------------------------------------------
-
-    splash = None
-    pixmap = QPixmap(":/ui/splash_screen.png")
-    if pixmap.isNull():
-        print("Splash screen not found: ':/ui/splash_screen.png'")
-    else:
-        splash = PersistentSplash(pixmap)
-        splash.show()
-        app.processEvents()
-
     if args.expression == "":
         window = MainWindow(path_2_icon)
     else:
         window = MainWindow(path_2_icon, expression=args.expression)
 
-    def show_main():
-        window.show()
-        window.raise_()
-        window.activateWindow()
-        if splash is not None:
-            splash.finish(window)
+    window.show()
 
-    QTimer.singleShot(0, lambda: QTimer.singleShot(3000, show_main))
+    app.processEvents()
+
+    if splash and splash.is_alive():
+        splash.close()
+
+    window.raise_()
+    window.activateWindow()
 
 sys.exit(app.exec())

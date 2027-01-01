@@ -1,4 +1,7 @@
-v20270101.1:
+v20270101.3:
+- Change: Splash screen for Windows available only.
+
+v20270101.2:
 - New: Added splash screen at the app start (3 seconds).
 - New: Comprehensive light and dark theme / color scheme.
 - Fix: Adapted fonts and their sizes on operating systems (macOS and Windows).
